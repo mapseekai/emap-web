@@ -3,7 +3,7 @@ id: attributes
 slug: /data/attributes
 title: Attributes
 description: "Read attribute records, filter features, and modify fields through undoable operations."
-api: ["Emap", "Feature", "ApplyExpressionOptions", "JoinTableOptions", "CreateLayerOptions", "LayerFieldDefinition"]
+api: ["Emap", "Feature", "ApplyExpressionOptions", "JoinTableOptions", "CreateLayerOptions", "LayerFieldDefinition", "DataTableRow"]
 examples: ["create-layer","attribute-editing","attribute-expressions","feature-attributes","join"]
 stability: stable
 verifiedVersion: unreleased
@@ -87,6 +87,8 @@ Be careful to distinguish visual filtering from dataset mutation:
 For security, JavaScript-based Mapshaper expressions (such as `map.ops.applyExpression()`) are disabled by default and return `expression-disabled`. Enable `expressionPolicy: 'trusted'` in `Emap.create()` only when evaluating expressions authored by trusted application code; never pass unsanitized end-user input into `trusted` mode.
 
 For standard UI form edits, use typed methods on `map.attributes`. For visual styling rules, use declarative style expressions (see [Styling layers](../guides/styling.md)).
+
+When reading a Mapshaper attribute table directly, `DataTable<DataTableRow>` retains the row-slot type: a record, `null`, or `undefined` (including sparse slots). Do not filter out empty slots before indexing by feature ID. Use the map APIs above for routine feature attribute reads and edits.
 
 ## API
 

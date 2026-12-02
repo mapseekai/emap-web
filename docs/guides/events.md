@@ -3,7 +3,7 @@ id: events
 slug: /guides/events
 title: 事件
 description: "订阅地图与要素事件，管理过滤器和监听器生命周期。"
-api: ["CameraEvent", "Emap", "EmapEventMap", "EventDispatcher", "EventListener", "FeatureEvent", "FeatureEventFilter"]
+api: ["CameraEvent", "Emap", "EmapEventMap", "EventDispatcher", "EventListener", "FeatureEvent", "FeatureEventFilter", "HandlerConstructor"]
 examples: ["feature-attributes","interaction-handlers"]
 stability: stable
 verifiedVersion: unreleased
@@ -73,6 +73,8 @@ map.on('feature:click', { source: 'parcels', layers: ['lots'] }, (event) => {
 
 - 调用可能抛出异常的初始化或导入方法时，调用方仍需使用 `try/catch` 捕获 Promise 拒绝。
 - 调用 `map.ops.*` 等返回 `OpResult` 的操作时，仍需根据 `result.ok` 判断修改是否真正提交成功（`workerjobend` 仅代表后台线程计算往返结束，最终能否通过主线程版本检查并写入数据集以 `OpResult` 为准）。
+
+交互处理器和事件监听器是两回事。插件可用 `ctx.interaction.require(name, HandlerClass)` 按名称获取已注册的处理器。第二个参数符合 `HandlerConstructor`，用于在运行时验证实例类型。下方交互示例展示了拖拽平移和滚轮缩放处理器的使用方式。
 
 ## 可运行示例
 

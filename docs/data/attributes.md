@@ -3,7 +3,7 @@ id: attributes
 slug: /data/attributes
 title: 属性
 description: "读取属性记录，筛选要素并通过可撤销操作修改字段。"
-api: ["Emap", "Feature", "ApplyExpressionOptions", "JoinTableOptions", "CreateLayerOptions", "LayerFieldDefinition"]
+api: ["Emap", "Feature", "ApplyExpressionOptions", "JoinTableOptions", "CreateLayerOptions", "LayerFieldDefinition", "DataTableRow"]
 examples: ["create-layer","attribute-editing","attribute-expressions","feature-attributes","join"]
 stability: stable
 verifiedVersion: unreleased
@@ -99,6 +99,8 @@ map.drawFeature.enable();
 
 - 只有当表达式字符串完全由受信任的应用代码生成并经过审阅时，才可在 `Emap.create({ expressionPolicy: 'trusted' })` 中显式开启。注意：`'trusted'` 并非安全沙箱，切勿直接传入未经校验的外部不可信用户输入。
 - 常规的表单属性编辑与字段增删改，推荐直接使用无需开启表达式策略的 `map.attributes` 类型化接口。图层视觉配色所使用的样式表达式则是独立的安全子集，详见[设置图层样式](../guides/styling.md)。
+
+直接读取 Mapshaper 属性表时，`DataTable<DataTableRow>` 保留行槽位的类型：记录对象、`null` 或 `undefined`（包括稀疏槽位）。如果仍按要素索引访问属性，不要先过滤这些空槽位。日常读写要素属性可使用上面的地图 API。
 
 ## API
 
