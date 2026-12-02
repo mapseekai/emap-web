@@ -96,7 +96,7 @@ map.setExtent(source.getExtent());
 
 <span id="4-释放地图" />
 
-在单页应用（如 React、Vue）中切换路由、卸载组件，或者准备在同一个 DOM 容器上重新创建新地图时，请务必调用并等待 `dispose()` 完成，以彻底释放画布、事件监听器与后台资源：
+在单页应用（如 React、Vue）中切换路由、卸载组件，或者准备在同一个 DOM 容器上重新创建新地图时，调用并等待 `dispose()` 完成，以释放画布、事件监听器与后台资源：
 
 ```ts
 await map.dispose();
@@ -120,4 +120,4 @@ await map.dispose();
 ## 实现依据
 
 - [`src/engine/map/map.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/map.ts)
-- [`src/domain/source/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/topology-source.ts)
+- [`src/engine/map/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/topology-source.ts)

@@ -61,7 +61,7 @@ Look up event payloads, error codes, browser and peer dependency requirements, a
 
 </div>
 
-## Find a task quickly
+## Common tasks
 
 If you already have a specific goal in mind, jump directly to the relevant guide:
 

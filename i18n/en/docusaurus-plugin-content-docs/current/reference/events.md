@@ -38,7 +38,7 @@ Treat fields on `move` as optional, and remember that `CameraEvent.zoom` is `log
 | `historychange` | `Partial<HistoryStateSnapshot>` | Edit history stack updated; snapshot fields are optional, so read `map.canUndo()` / `map.canRedo()` directly |
 | `selectionchange` | `{ selected, added, removed }` | `FeatureRef[]` arrays for current selection and the delta from this update |
 
-Note that a `data` event indicates an in-memory workspace change, not confirmation that an exported file was written to disk.
+A `data` event indicates an in-memory workspace change, not confirmation that an exported file was written to disk.
 
 ## Pointer and feature hit events
 
@@ -73,7 +73,7 @@ Diagnostic events do not replace `try/catch` or `OpResult.ok` checks. `validatio
 
 When Mapshaper operations run in a Worker, the map emits `workerjobstart` (`{ id, cmd, label, datasetVertexCount }`) and `workerjobend` (`{ id, ok, durationMs, errorMessage? }`) through the generic `map.on(type, listener)` overload.
 
-Note that `workerjobend` with `ok: true` means the Worker round trip and dataset deserialization finished; the main thread still performs source version checks (`stale-operation`) before committing. Always check the operation's returned `OpResult` for final commit status.
+`workerjobend` with `ok: true` means the Worker round trip and dataset deserialization finished; the main thread still performs source version checks (`stale-operation`) before committing. Always check the operation's returned `OpResult` for final commit status.
 
 ## Subscription lifecycle
 

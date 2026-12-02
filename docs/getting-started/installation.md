@@ -52,7 +52,7 @@ Emap 面向现代浏览器环境并提供完整的 TypeScript 类型声明。建
 }
 ```
 
-如果你的应用使用了服务端渲染（SSR，如 Next.js 或 Nuxt），请务必将 `Emap.create()` 放在客户端挂载钩子（如 React 的 `useEffect` 或 Vue 的 `onMounted`）中执行，不要在服务端渲染阶段实例化浏览器地图。完整的浏览器版本下限与渲染后端要求请参见[环境与兼容性](../reference/compatibility.md)。
+如果你的应用使用了服务端渲染（SSR，如 Next.js 或 Nuxt），将 `Emap.create()` 放在客户端挂载钩子（如 React 的 `useEffect` 或 Vue 的 `onMounted`）中执行，不要在服务端渲染阶段实例化浏览器地图。完整的浏览器版本下限与渲染后端要求请参见[环境与兼容性](../reference/compatibility.md)。
 
 ## 3. 按需选择功能子入口
 
@@ -60,7 +60,7 @@ Emap 面向现代浏览器环境并提供完整的 TypeScript 类型声明。建
 
 | 业务需求 | 导入子入口 | 所需额外准备与参考文档 |
 | --- | --- | --- |
-| 地图渲染、内置矢量格式与拓扑编辑 | `@mapseekai/emap` | 开箱即用，详见[创建第一张地图](./quick-start.md) |
+| 地图渲染、内置矢量格式与拓扑编辑 | `@mapseekai/emap` | 内置支持，详见[创建第一张地图](./quick-start.md) |
 | Arrow、GeoArrow、GeoParquet 读写 | `@mapseekai/emap/arrow` | 安装 `apache-arrow`（及 `parquet-wasm`），详见[数据格式](../data/formats.md) |
 | 浏览器内 SQL 查询与空间分析工具箱 | `@mapseekai/emap/duckdb` | 安装 `@duckdb/duckdb-wasm` 与 `apache-arrow`，详见[DuckDB 空间处理](../data/duckdb.md) |
 | 本地 `.gpkg` 多图层矢量表直接导入 | `@mapseekai/emap/geopackage` | 部署 SQL.js WASM 与 GeoPackage Worker，详见[导入 GeoPackage](../data/geopackage.md) |

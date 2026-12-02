@@ -23,12 +23,12 @@ The `@mapseekai/emap` codebase separates pure domain logic, rendering and execut
 
 | Directory | Primary responsibility | Dependency boundary |
 | --- | --- | --- |
-| `src/domain` | Geometry, projections, `TopologySource`, reversible `EditCommand`s, transactions, and validators | Pure domain logic; independent of Cordis, DOM controls, and concrete rendering backends |
-| `src/engine` | `Emap` facade, camera, pointer/feature event dispatch, interaction handlers, painters, and `map.ops` | High-frequency execution paths |
+| `src/domain` | Source contracts, display-arc lifecycle, coordinate and measurement math, reversible `EditCommand`s, and transactions | Pure domain logic; independent of Cordis, DOM controls, and concrete rendering backends |
+| `src/engine` | `Emap` facade, concrete `TopologySource`, projections, geometry validator, camera, pointer/feature event dispatch, interaction handlers, painters, and `map.ops` | High-frequency execution paths |
 | `src/runtime` | Cordis service contracts, providers, feature plugins, presets, and AI capability registry | Dependency wiring and lifecycle management |
 | `src/integrations` | Isolated bridges for Mapshaper, Arrow/Parquet, DuckDB-Wasm, luma.gl/GPU, GeoPackage, GeoTIFF, and MapLibre | Encapsulates third-party libraries and Worker protocols |
 | `src/ui` | DOM controls (`NavigationControl`, `EditToolbar`, etc.), themes, and icons | Browser UI presentation |
-| `src/shared` | Cross-layer utility types and ambient declarations | Zero runtime side effects |
+| `src/shared` | Cross-layer utility types (including `OpResult`) and ambient declarations | Zero runtime side effects |
 
 `src/index.ts` defines the root package exports, while `package.json` `exports` declares supported subpath entry points (`/arrow`, `/duckdb`, `/geopackage`, `/geotiff`, `/maplibre`, `/context`, `/services`, `/providers`, `/plugins`, `/presets`, `/ai`). Internal files outside declared package exports are not public API contracts.
 
@@ -55,7 +55,7 @@ The `@mapseekai/emap` codebase separates pure domain logic, rendering and execut
 
 - **Co-located unit tests**: Unit test `foo.test.ts` sits directly beside `foo.ts`.
 - **Cross-module integration tests**: Placed under `test/integration/`.
-- **Verification commands**: Run `pnpm run typecheck:contracts` when touching public types, `pnpm run test-layout:check` when adding or moving source/test files, and `pnpm run docs:verify` when updating documentation or examples.
+- **Verification commands**: Run `pnpm run typecheck:contracts` when touching public types, `pnpm run test-layout:check` and `pnpm run architecture:check` when adding or moving source/test files, `pnpm run examples:verify` in `emap` for API/example changes, and `pnpm verify` in `emap-web` for documentation updates.
 
 ## Runnable examples
 

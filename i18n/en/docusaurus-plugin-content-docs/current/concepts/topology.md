@@ -60,7 +60,7 @@ if (!result.ok) console.error(result.error);
 
 Distinguish display-time arc level-of-detail from dataset simplification:
 
-- **Display LOD (`geometryLod`)**: Simplifies arc rendering on screen for the current zoom level without changing `TopologySource` coordinates or exported files.
+- **Display LOD (`geometryLod`)**: Off by default. When enabled, it simplifies arcs for the current zoom level without changing `TopologySource` coordinates or exported files.
 - **Data operation (`map.ops.simplifyLayer()`)**: Modifies the dataset's simplification state in workspace memory and affects subsequent spatial operations and exports. Disabling `geometryLod` does not undo a committed `simplifyLayer()` operation. See [Performance](../recipes/performance.md).
 
 ## API
@@ -80,6 +80,6 @@ Distinguish display-time arc level-of-detail from dataset simplification:
 
 ## Implementation sources
 
-- [`src/domain/source/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/topology-source.ts)
+- [`src/engine/map/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/topology-source.ts)
 - [`src/domain/source/source.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/source.ts)
 - [`src/engine/map/types.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/types.ts)

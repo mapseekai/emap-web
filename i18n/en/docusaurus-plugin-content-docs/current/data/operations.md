@@ -31,7 +31,7 @@ if (result.ok) {
 
 When `result.ok === true`, the type of `result.value` depends on the operation: in-place workspace mutations typically return `undefined`, whereas inspection commands (`checkGeometry`) return a structured report and export commands (`projectLayer`) return a `Blob` and filename.
 
-## Operation categories at a glance
+## Operation categories
 
 <span id="operation-parameters" />
 
@@ -99,5 +99,5 @@ See the generated API reference for each option interface. Remember that `target
 ## Implementation sources
 
 - [`src/engine/map/map.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/map.ts)
-- [`src/engine/map/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/op-result.ts)
+- [`src/shared/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/shared/op-result.ts)
 - [`src/engine/map/ops/project.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/ops/project.ts)

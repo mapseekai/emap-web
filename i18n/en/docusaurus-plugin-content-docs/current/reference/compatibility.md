@@ -28,7 +28,7 @@ This reference summarizes the browser version floors, rendering backend requirem
 | Node.js | `>= 22.18 < 25` | Local development, builds, and test runners |
 | TypeScript | `ES2022` with `DOM` and `DOM.Iterable` | ESM type checking (`moduleResolution: "bundler"`) |
 
-Interactive browser maps require a sized DOM container, `CanvasRenderingContext2D`, `requestAnimationFrame`, and Pointer Events. Optional modules add Web Workers, WebAssembly, or the File System Access API (`FileSystemFileHandle`). Note that the `headless` preset provides a DOM-free browser data workspace, not a Node.js server engine.
+Interactive browser maps require a sized DOM container, `CanvasRenderingContext2D`, `requestAnimationFrame`, and Pointer Events. Optional modules add Web Workers, WebAssembly, or the File System Access API (`FileSystemFileHandle`). The `headless` preset provides a DOM-free browser data workspace, not a Node.js server engine.
 
 ## Rendering backends (`renderer`)
 
@@ -39,7 +39,7 @@ Interactive browser maps require a sized DOM container, `CanvasRenderingContext2
 | `'webgpu'` | Secure context (`https:` or `localhost`) and WebGPU adapter | Explicit selection (`renderer: 'webgpu'`) |
 
 - **No silent fallback**: If the requested GPU backend fails to initialize, `Emap.create()` rejects its Promise rather than silently falling back to `canvas2d`. Catch the rejection and explicitly create a new instance with `renderer: 'canvas2d'` if your application wants automatic fallback.
-- **Inspecting or switching backends**: Switching backends requires disposing the current map and creating a new `Emap` instance. Call `map.getRenderer()` to inspect the active backend (returns `null` for `headless`, `empty`, disposed instances, or custom painters without a declared backend). Note that interactive editing handles and overlays still use a 2D Canvas layer even when the main map uses `webgl2` or `webgpu`.
+- **Inspecting or switching backends**: Switching backends requires disposing the current map and creating a new `Emap` instance. Call `map.getRenderer()` to inspect the active backend (returns `null` for `headless`, `empty`, disposed instances, or custom painters without a declared backend). Interactive editing handles and overlays still use a 2D Canvas layer even when the main map uses `webgl2` or `webgpu`.
 
 ## Peer dependency configuration
 

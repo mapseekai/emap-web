@@ -47,7 +47,7 @@ map.clickSelect.setOptions({
 map.clickSelect.enable();
 ```
 
-With the settings above, a plain click replaces the selection, `Shift + Click` adds to it, and `Shift + Alt + Click` toggles the clicked feature. Note that if multiple sources contain data layers with the same name, check `ref.source` in your event listener to disambiguate them.
+With the settings above, a plain click replaces the selection, `Shift + Click` adds to it, and `Shift + Alt + Click` toggles the clicked feature. If multiple sources contain data layers with the same name, check `ref.source` in your event listener to disambiguate them.
 
 ## Enable box and lasso selection
 

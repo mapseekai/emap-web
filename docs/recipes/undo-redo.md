@@ -24,7 +24,7 @@ await map.addControl(new HistoryControl(), 'top-right');
 const unbind = map.bindHistoryShortcuts();
 ```
 
-`bindHistoryShortcuts()` 将快捷键监听限制在当前地图交互范围内，并返回解绑函数 `unbind`。**在组件卸载时，请务必先调用 `unbind()`，再调用 `await map.dispose()`**，防止单页应用反复挂载组件时叠加多个重复的键盘监听器。
+`bindHistoryShortcuts()` 将快捷键监听限制在当前地图交互范围内，并返回解绑函数 `unbind`。**组件卸载时，先调用 `unbind()`，再调用 `await map.dispose()`**，防止单页应用反复挂载组件时叠加多个重复的键盘监听器。
 
 ## 2. 同步自定义撤销与重做按钮
 

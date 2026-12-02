@@ -21,7 +21,7 @@ Emap's runtime architecture separates three roles:
 2. **Service providers (`src/runtime/providers/`)**: Instantiate concrete implementations, register them via `ctx.provide()`, and own their internal state and cleanup.
 3. **Feature plugins (`src/runtime/plugins/`)**: Declare required services via `inject` and contribute interaction handlers, UI controls, format codecs, or AI capabilities.
 
-`map.ctx` is the live Cordis `Context`, while the `Emap` class serves as an ergonomic facade that delegates calls to mounted services. Note that source code directories organize files by architectural layer rather than mapping 1:1 to runtime instances.
+`map.ctx` is the live Cordis `Context`, while the `Emap` class serves as an ergonomic facade that delegates calls to mounted services. Source code directories organize files by architectural layer rather than mapping 1:1 to runtime instances.
 
 ## Built-in presets (`preset`)
 
@@ -34,7 +34,7 @@ When calling `Emap.create({ preset })`, you select the baseline set of providers
 | `'headless'` | Document, source, and data-processing services without a DOM canvas or pointer handlers | In-browser data conversion, batch processing, and automated tests |
 | `'empty'` | Only the base options provider | Custom minimal compositions assembled explicitly via `plugins` |
 
-Note that registering control factories in a preset does not automatically mount buttons into the DOM; call `map.addControl()` or `map.controls.add()` for the specific controls your UI needs. Passing `plugins` in `MapOptions` replaces preset entries with the same `name`, and `excludePlugins` omits named preset entries.
+Registering control factories in a preset does not automatically mount buttons into the DOM; call `map.addControl()` or `map.controls.add()` for the specific controls your UI needs. Passing `plugins` in `MapOptions` replaces preset entries with the same `name`, and `excludePlugins` omits named preset entries.
 
 ## Lifecycle and resource ownership
 

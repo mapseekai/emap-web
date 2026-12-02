@@ -86,7 +86,7 @@ map.drawFeature.enable();
 <span id="图层显示过滤" />
 <span id="过滤参数" />
 
-在日常开发中，请务必分清以下两种“过滤”机制的职责边界：
+两种“过滤”机制的职责边界不同：
 
 1. **渲染层显示过滤（`layer.filter`）**：只控制哪些要素在当前渲染图层上绘制及响应鼠标点击，**不会删除底层属性记录，也不会限制 `source.export()` 导出或 `map.ops` 批量操作的数据范围**。使用 `iterFiltered()` 时传入的是渲染图层 ID；而遍历底层数据记录时使用的是数据图层 ID，切勿混用。
 2. **数据层批量操作（`map.ops`）**：当你需要真正剔除记录、按字段排序、计算新字段、执行统计分级（`classifyFeatures`）或将外部属性表关联到图层（`joinTable`）时，请调用 `map.ops` 下的对应方法。执行表连接前请确认主键字段匹配且类型一致；执行数值分级前请确认目标列为有效数值并妥善处理空值。
@@ -126,4 +126,4 @@ map.drawFeature.enable();
 
 - [`src/engine/map/map.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/map.ts)
 - [`src/domain/source/create-layer.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/create-layer.ts)
-- [`src/engine/map/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/op-result.ts)
+- [`src/shared/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/shared/op-result.ts)

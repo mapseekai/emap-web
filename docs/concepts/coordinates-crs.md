@@ -76,7 +76,7 @@ if (!result.ok) console.error(result.error);
 else console.log(result.value.blob, result.value.filename);
 ```
 
-最后，在执行缓冲区（Buffer）、最近邻或面积计算前，请务必确认目标分析工具对 CRS 的要求：例如 GeoJSON 规范默认期望 `EPSG:4326` 经纬度，而 [DuckDB 空间处理](../data/duckdb.md) 中的平面距离算子则明确要求输入数据必须位于投影坐标系中（以米或投影线性单位计算）。
+执行缓冲区（Buffer）、最近邻或面积计算前，先确认目标分析工具对 CRS 的要求：例如 GeoJSON 规范默认期望 `EPSG:4326` 经纬度，而 [DuckDB 空间处理](../data/duckdb.md) 中的平面距离算子则明确要求输入数据必须位于投影坐标系中（以米或投影线性单位计算）。
 
 ## API
 
@@ -109,5 +109,5 @@ else console.log(result.value.blob, result.value.filename);
 ## 实现依据
 
 - [`src/engine/map/map.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/map.ts)
-- [`src/domain/geo/projection.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/geo/projection.ts)
+- [`src/engine/map/projection.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/projection.ts)
 - [`src/engine/map/ops/project.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/ops/project.ts)

@@ -77,7 +77,7 @@ try {
 
 使用事务时的关键规范：
 
-1. **检查每一步的 `ok` 与 `commit()` 结果**：无论是事务内的 `map.ops.*` 还是最终的 `await tx.commit(label)`，都返回 `OpResult`，请务必检查 `ok` 字段。
+1. **检查每一步的 `ok` 与 `commit()` 结果**：无论是事务内的 `map.ops.*` 还是最终的 `await tx.commit(label)`，都返回 `OpResult`，需检查 `ok` 字段。
 2. **异常兜底回滚**：在 `catch` 块中通过 `if (tx.isOpen) tx.rollback()` 确保未关闭的事务被安全回滚。
 3. **避免长时间挂起事务**：打开中的事务会阻止其他并发编辑操作，界面应在用户确认或取消后及时提交或回滚。
 

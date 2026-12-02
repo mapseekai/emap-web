@@ -82,7 +82,7 @@ All raster layers render beneath vector layers. Changing visibility, opacity, or
 
 1. Persist `FileSystemFileHandle` objects separately (for example, in IndexedDB).
 2. On reload, re-verify file handle permissions and call `map.ctx.geoTIFF.addHandle()` with the expected source identity.
-3. Note that exporting an `.msx` vector project archive does not embed external GeoTIFF files. If a file handle is lost, replaced, or its Worker session resets, prompt the user to reselect or reopen the image rather than silently binding an unrelated file.
+3. Exporting an `.msx` vector project archive does not embed external GeoTIFF files. If a file handle is lost, replaced, or its Worker session resets, prompt the user to reselect or reopen the image rather than silently binding an unrelated file.
 
 ## 6. Performance diagnostics and standalone window reads
 

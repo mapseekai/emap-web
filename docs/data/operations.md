@@ -109,5 +109,5 @@ if (result.ok) {
 ## 实现依据
 
 - [`src/engine/map/map.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/map.ts)
-- [`src/engine/map/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/op-result.ts)
+- [`src/shared/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/shared/op-result.ts)
 - [`src/engine/map/ops/project.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/ops/project.ts)

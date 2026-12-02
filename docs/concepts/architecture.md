@@ -23,20 +23,18 @@ Emap 引擎仓库将**GIS 领域模型**、**地图渲染与交互热路径**、
 
 | 源码目录 | 核心职责 | 架构依赖边界 |
 | --- | --- | --- |
-| `src/domain/` | 空间数据源（`TopologySource`）、坐标与投影数学、可逆编辑命令（`EditCommand`）、事务与拓扑验证器 | 纯 GIS 领域层，不依赖 Cordis、浏览器 DOM 或具体渲染器 |
-| `src/engine/` | `Emap` 门面、相机变换、指针交互 Handler、渲染调度器、Canvas2D / Luma（WebGL2/WebGPU）绘制器与 Worker 路由 | 引擎高频执行热路径，承载地图渲染与空间操作编排 |
+| `src/domain/` | 数据源契约、显示弧段生命周期、坐标/投影/测量数学、可逆编辑命令（`EditCommand`）与事务 | 纯 GIS 领域层，不依赖 Cordis、浏览器 DOM 或具体渲染器 |
+| `src/engine/` | `Emap` 门面、具体 `TopologySource`、投影与验证器、相机变换、指针交互 Handler、渲染调度器、Canvas2D / Luma（WebGL2/WebGPU）绘制器与 Worker 路由 | 引擎高频执行热路径，承载地图渲染与空间操作编排 |
 | `src/runtime/` | Cordis 服务契约（Contracts）、Provider 装配、Feature 插件、四大内置 Preset 与 AI Capability 注册表 | 仅负责依赖注入、插件组合与生命周期管理 |
 | `src/integrations/` | Mapshaper 内部适配器、MapLibre 在线服务、Arrow / GeoParquet、DuckDB-Wasm、GeoPackage 与 GeoTIFF 集成 | 隔离第三方库与 WASM 模块的调用边界（例如仅通过 `mapshaper/adapter.ts` 访问内部接口） |
 | `src/ui/` | 导航、比例尺、状态栏、历史、测量与编辑工具栏等浏览器控件、主题变量与 SVG 图标 | 浏览器 DOM 界面层，通过公开地图接口与服务工作 |
-| `src/shared/` | 跨层共享的基础类型定义与外部模块 Ambient 声明 | 跨职责区的纯类型边界 |
+| `src/shared/` | 跨层共享的基础类型定义（含 `OpResult`）与外部模块 Ambient 声明 | 跨职责区的纯类型边界 |
 
 根入口 `src/index.ts` 定义了核心包 `@mapseekai/emap` 的公共导出；`/arrow`、`/duckdb`、`/geopackage`、`/geotiff`、`/maplibre`、`/context`、`/services`、`/providers`、`/plugins`、`/presets` 和 `/ai` 等子路径则由 `package.json` 的 `exports` 字段严格约束。请注意：**未在公开 `exports` 中导出的内部源文件路径不属于受支持的公共 API 契约**。
 
 ## 2. 从数据加载到画布渲染的执行路径
 
 <span id="数据与渲染路径" />
-
-当用户在地图上加载数据或执行交互编辑时，数据在各层之间的流转路径非常清晰：
 
 1. **数据源与图层管理**：`TopologySource` 注册进入工作区后，由 `document`、`source` 和 `layers` 服务维护数据源版本与渲染图层配置。
 2. **渲染调度与绘制**：当相机移动、样式更新或数据版本递增时，触发渲染失效信号；`RenderScheduler` 将同一帧内的多次刷新合并为一次绘制请求，交由各图层渲染器与底层的 `CanvasPainter` 或 `LumaPainter`（WebGL2 / WebGPU）完成光栅化。

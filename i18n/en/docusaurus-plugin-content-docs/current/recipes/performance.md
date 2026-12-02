@@ -32,7 +32,7 @@ Keep the dataset, camera position, viewport dimensions, DPR, rendering backend, 
 2. **Steady-state navigation**: Continuous panning and zoom settling after GPU buffers are warm.
 3. **Single committed edit**: Latency from pointer release or command invocation to updated render and history state.
 
-Note that CPU command submission time is not identical to GPU frame completion time. Always record the hardware, browser, viewport size, and dataset metrics alongside benchmark numbers.
+CPU command submission time is not identical to GPU frame completion time. Always record the hardware, browser, viewport size, and dataset metrics alongside benchmark numbers.
 
 ## 2. Reduce import and processing overhead
 
@@ -54,12 +54,12 @@ GPU geometry preparation (`geometryWorkerUrl`) and MSDF label atlas generation (
 
 <span id="display-arc-lod" />
 
-Distinguish visual level-of-detail (which affects only rendering) from data simplification (which changes the workspace's retained simplification threshold):
+By default, eMAP draws points, lines, and polygons at source detail at every zoom. To reduce rendering work, opt into display LOD. Data simplification is a separate operation:
 
 | Option or API | Effect | Mutates source data? |
 | --- | --- | --- |
-| `geometryLod` (`setGeometryLod`) | Chooses arc display detail by pixel tolerance (`0 < pixelTolerance <= 64`, default `0.5`; `false` disables) | No |
-| `pointLod` | Thins dense points by grid, keeping original points as representatives rather than computing cluster centroids | No |
+| `geometryLod` (`setGeometryLod`) | Pass `{}` to enable line/polygon LOD (tolerance: 0.5 CSS pixels unless set, range `(0, 64]`). Call `map.setGeometryLod(false)` or `map.setGeometryLod()` to restore source detail | No |
+| `pointLod` | On a circle layer, `pointLod: {}` keeps one original point per grid cell (default size: 8 CSS pixels). Omit it or pass `false` to draw all points | No |
 | `screenPathFiltering` (`setScreenPathFiltering`) | Deduplicates sub-half-device-pixel segments on opaque paths (disabled by default) | No |
 | `map.ops.simplifyLayer()` | Computes vertex thresholds and changes the retained simplification state | **Yes** (affects subsequent analysis and exports; original arc vertices remain stored) |
 

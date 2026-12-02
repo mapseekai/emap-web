@@ -119,4 +119,4 @@ For standard UI form edits, use typed methods on `map.attributes`. For visual st
 
 - [`src/engine/map/map.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/map.ts)
 - [`src/domain/source/create-layer.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/create-layer.ts)
-- [`src/engine/map/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/op-result.ts)
+- [`src/shared/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/shared/op-result.ts)

@@ -50,7 +50,7 @@ If a one-time listener might need to be cancelled before it ever fires, register
 | Pointer and feature hits | `mousemove`, `feature:click`, `feature:hover`, `feature:enter`, `feature:leave` | Pick features on click or show hover tooltips |
 | Diagnostics and Workers | `error`, `warning`, `validationfailed`, `workerjobstart`, `workerjobend` | Log runtime diagnostics and display background job spinners |
 
-See [Events reference](../reference/events.md) for the exact payload structure of each event. Note that a `data` event indicates a workspace data change, not confirmation that an external file export finished.
+See [Events reference](../reference/events.md) for the exact payload structure of each event. A `data` event indicates a workspace data change, not confirmation that an external file export finished.
 
 ## Filter feature events by source and data layer
 

@@ -17,7 +17,7 @@ Emap 的数据格式体系分为三类：**内置矢量格式**、**可选格式
 
 | 数据格式 | 接入入口 | 能力与使用边界 |
 | --- | --- | --- |
-| GeoJSON、TopoJSON | `TopologySource` 内置支持 | 开箱即用，直接构建共享弧段拓扑 |
+| GeoJSON、TopoJSON | `TopologySource` 内置支持 | 内置支持，直接构建共享弧段拓扑 |
 | Shapefile ZIP、KML | `TopologySource` 内置支持 | Shapefile 需包含完整的几何与属性配套文件，受 `zipLimits` 解压预算保护 |
 | MSX | `TopologySource` 内置支持 | Emap 矢量工程快照格式，保留拓扑与图层状态，但不嵌入本地 GeoTIFF 像素本体 |
 | Arrow、GeoArrow、GeoParquet | `@mapseekai/emap/arrow` 插件 | 需安装 `apache-arrow`（GeoParquet 另需 `parquet-wasm`），挂载 `arrowFormatsPlugin` |
@@ -68,7 +68,7 @@ await fiber.await();
 
 （若需对 GeoParquet 直接执行 SQL 过滤或空间计算，也可使用独立的 [DuckDB 空间处理](./duckdb.md) 入口。）
 
-如果你需要接入 FlatGeobuf 或自定义业务格式，可以实现 `DatasetFormatPlugin` 接口，声明 `name`、`extensions`、`importBinary` 和 `exportFormats`（不支持导出时可为空对象），然后调用 `registerFormat(map.formats, codec)` 注册（或在 Cordis 插件的 `ctx.effect()` 中管理其注册与注销生命周期）。编写自定义解析器时，请务必校验输入字节上限、坐标合法性与数值范围。
+如果你需要接入 FlatGeobuf 或自定义业务格式，可以实现 `DatasetFormatPlugin` 接口，声明 `name`、`extensions`、`importBinary` 和 `exportFormats`（不支持导出时可为空对象），然后调用 `registerFormat(map.formats, codec)` 注册（或在 Cordis 插件的 `ctx.effect()` 中管理其注册与注销生命周期）。编写自定义解析器时，需校验输入字节上限、坐标合法性与数值范围。
 
 ## 4. 导出数据为文件（Blob）
 
@@ -121,6 +121,6 @@ URL.revokeObjectURL(url);
 
 ## 实现依据
 
-- [`src/domain/source/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/topology-source.ts)
+- [`src/engine/map/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/topology-source.ts)
 - [`src/domain/source/format-registry.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/format-registry.ts)
 - [`package.json`](https://github.com/mapseekai/emap/blob/master/package.json)

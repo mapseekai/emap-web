@@ -59,9 +59,9 @@ if (!result.ok) console.error(result.error);
 
 ## 4. 区分渲染级显示 LOD 与数据级拓扑简化
 
-由于 `ArcCollection` 可以为每个顶点记录简化阈值（Z-value），Emap 支持极快的动态简化，但请务必区分以下两个层次：
+`ArcCollection` 为每个顶点记录简化阈值（Z-value）以支持动态简化，使用时需区分以下两个层次：
 
-1. **显示弧段 LOD（`geometryLod`）**：渲染器在绘制每一帧时，根据当前相机缩放比例和屏幕像素容差动态跳过密集顶点。它**完全不修改**原始坐标、属性或导出结果。
+1. **显示弧段 LOD（`geometryLod`）**：默认保留完整弧段。显式开启后，渲染器才根据当前缩放比例和像素容差跳过密集顶点。它**完全不修改**原始坐标、属性或导出结果。
 2. **数据操作简化（`map.ops.simplifyLayer()`）**：计算并修改数据集当前的简化保留阈值，**会影响后续的空间分析、编辑和文件导出**。原始弧段顶点仍保存在集合中，但仅关闭渲染器的 `geometryLod` 不会改变数据级阈值；可通过撤销或重新设置简化阈值调整该状态（更多性能与精度控制见[定位和改善性能](../recipes/performance.md)）。
 
 ## API
@@ -83,6 +83,6 @@ if (!result.ok) console.error(result.error);
 
 ## 实现依据
 
-- [`src/domain/source/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/topology-source.ts)
+- [`src/engine/map/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/topology-source.ts)
 - [`src/domain/source/source.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/source.ts)
 - [`src/engine/map/types.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/types.ts)

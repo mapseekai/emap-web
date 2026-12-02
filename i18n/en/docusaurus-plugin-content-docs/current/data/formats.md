@@ -29,7 +29,7 @@ Emap organizes format support into built-in vector formats, optional format plug
 | GeoTIFF / COG | `@mapseekai/emap/geotiff` | Windowed raster reading outside vector topology |
 | FlatGeobuf or custom formats | Custom `DatasetFormatPlugin` | Registered by the application via `registerFormat()` |
 
-Note that format conversion is not guaranteed to be a lossless round trip across every schema feature: verify Z/M coordinates, 64-bit integer or binary fields, multi-layer packaging, and CRS metadata when exporting to another format.
+Format conversion is not guaranteed to be a lossless round trip across every schema feature: verify Z/M coordinates, 64-bit integer or binary fields, multi-layer packaging, and CRS metadata when exporting to another format.
 
 ## Import vector bytes or URLs
 
@@ -61,7 +61,7 @@ const fiber = map.ctx.plugin(arrowFormatsPlugin);
 await fiber.await();
 ```
 
-- **GeoParquet**: In addition to `arrowFormatsPlugin`, initialize Parquet WASM via `initParquetWasm()` or `setParquetWasm()`. For SQL filtering over GeoParquet bytes, see [DuckDB toolbox](./duckdb.md).
+- **GeoParquet**: Alongside `arrowFormatsPlugin`, initialize Parquet WASM via `initParquetWasm()` or `setParquetWasm()`. For SQL filtering over GeoParquet bytes, see [DuckDB toolbox](./duckdb.md).
 - **Custom codec (`DatasetFormatPlugin`)**: Implement `name`, `extensions`, `importBinary`, and `exportFormats` (an empty object when export is unsupported), then register it with `registerFormat(map.formats, codec)` or inside a Cordis plugin `ctx.effect()`. Validate input byte size, coordinate finiteness, and structure inside your custom importer.
 
 ## Export a source to a `Blob`
@@ -78,7 +78,7 @@ link.click();
 URL.revokeObjectURL(url);
 ```
 
-Keep in mind that a render layer's visual `filter` does **not** filter `source.export()`. If you want to export only a subset of features, filter or extract the target data layer first.
+A render layer's visual `filter` does **not** filter `source.export()`. If you want to export only a subset of features, filter or extract the target data layer first.
 
 ## CRS and project restoration notes
 
@@ -115,6 +115,6 @@ Keep in mind that a render layer's visual `filter` does **not** filter `source.e
 
 ## Implementation sources
 
-- [`src/domain/source/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/topology-source.ts)
+- [`src/engine/map/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/topology-source.ts)
 - [`src/domain/source/format-registry.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/format-registry.ts)
 - [`package.json`](https://github.com/mapseekai/emap/blob/master/package.json)

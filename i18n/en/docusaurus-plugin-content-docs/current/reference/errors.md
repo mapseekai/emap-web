@@ -105,7 +105,7 @@ When a validator reports a failed result, the map emits `validationfailed` (`{ r
 
 ## Implementation sources
 
-- [`src/engine/map/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/op-result.ts)
+- [`src/shared/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/shared/op-result.ts)
 - [`src/engine/map/source-loading.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/source-loading.ts)
-- [`src/domain/validation/validator.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/validation/validator.ts)
-- [`src/domain/source/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/source/topology-source.ts)
+- [`src/engine/map/validation/validator.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/validation/validator.ts)
+- [`src/engine/map/topology-source.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/topology-source.ts)

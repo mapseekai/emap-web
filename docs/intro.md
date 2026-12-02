@@ -13,7 +13,7 @@ description: "Emap 浏览器地图引擎的入门教程、操作指南、概念�
 
 **Emap**（`@mapseekai/emap`）是运行在浏览器中的 TypeScript 地图渲染、空间分析与拓扑编辑引擎。它将矢量数据保存为共享弧段拓扑（Mapshaper 拓扑结构），将几何存储与渲染样式解耦，并通过可逆命令与事务机制支持完整的要素编辑、撤销重做和本地空间数据处理。
 
-无论是构建本地 GIS 数据查看器、交互式矢量地图编辑器，还是在浏览器端结合 Web Worker、DuckDB-Wasm 与 GeoTIFF 处理大规模空间数据，你都可以通过统一的 `Emap` 实例完成集成。
+本地数据查看器、交互式矢量编辑器，以及结合 Web Worker、DuckDB-Wasm 与 GeoTIFF 的浏览器端空间分析，均通过统一的 `Emap` 实例集成。
 
 ## 选择阅读路径
 
@@ -83,7 +83,7 @@ description: "Emap 浏览器地图引擎的入门教程、操作指南、概念�
 
 1. **纯前端本地执行**：地图渲染、拓扑编辑与空间操作均在浏览器内完成。创建地图时可选择 `webgl2`（默认）、`canvas2d` 或 `webgpu` 渲染后端，三者共享同一套数据源、样式、选择与编辑服务。
 2. **矢量拓扑与栅格分离**：矢量数据通过 `TopologySource` 保存为共享弧段拓扑，支持相邻多边形共边编辑与动态显示简化；本地 GeoTIFF 影像则通过独立的栅格服务按视口窗口按需读取，不转换为矢量拓扑。
-3. **按需加载可选能力**：GeoJSON、TopoJSON、Shapefile ZIP、KML 与 MSX 快照开箱即用；Arrow / GeoParquet、GeoPackage、GeoTIFF、DuckDB-Wasm 与 MapLibre 在线底图通过独立子路径与插件按需引入，需要宿主应用配置相应的 Peer 依赖与静态 Worker / WASM 资源。
+3. **按需加载可选能力**：内置支持 GeoJSON、TopoJSON、Shapefile ZIP、KML 与 MSX 快照；Arrow / GeoParquet、GeoPackage、GeoTIFF、DuckDB-Wasm 与 MapLibre 在线底图通过独立子路径与插件按需引入，需要宿主应用配置相应的 Peer 依赖与静态 Worker / WASM 资源。
 4. **宿主应用职责**：`headless` 预设提供无画布的浏览器端数据处理工作区，但并非 Node.js 服务端数据库。跨会话的数据持久化存储、远端文件托管以及大语言模型（LLM）服务调用均由宿主应用负责。
 
 ## 可运行示例

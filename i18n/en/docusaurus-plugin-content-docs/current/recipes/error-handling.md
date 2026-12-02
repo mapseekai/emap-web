@@ -35,7 +35,7 @@ if (result.ok) {
 }
 ```
 
-Note that for inspection operations such as `checkGeometry()`, `result.ok === true` means the check executed to completion; inspect `result.value` to see whether the dataset itself contains geometry defects.
+For inspection operations such as `checkGeometry()`, `result.ok === true` means the check executed to completion; inspect `result.value` to see whether the dataset itself contains geometry defects.
 
 ## 2. Catch rejected Promises for initialization and imports
 
@@ -84,6 +84,6 @@ See [Errors reference](../reference/errors.md) for the complete catalog of `OpEr
 
 ## Implementation sources
 
-- [`src/engine/map/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/op-result.ts)
+- [`src/shared/op-result.ts`](https://github.com/mapseekai/emap/blob/master/src/shared/op-result.ts)
 - [`src/engine/map/source-loading.ts`](https://github.com/mapseekai/emap/blob/master/src/engine/map/source-loading.ts)
 - [`src/domain/edit/transaction.ts`](https://github.com/mapseekai/emap/blob/master/src/domain/edit/transaction.ts)

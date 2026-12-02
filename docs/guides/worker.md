@@ -14,7 +14,7 @@ verifiedVersion: unreleased
 <span id="更多路由控制" />
 <span id="使用自有-worker-池" />
 
-将耗时的数据解析、空间计算与栅格解码卸载到 Web Worker，可以避免大文件操作阻塞浏览器主线程，保持地图拖拽与界面交互流畅。需要注意的是，**后台线程将计算移出了主线程，但并不会消除内存开销**；Mapshaper 空间操作、GPU 几何准备、MSDF 文本图集、GeoTIFF 与 GeoPackage 各自走不同的任务通道，应按需配置并测量。
+将耗时的数据解析、空间计算与栅格解码卸载到 Web Worker，可以避免大文件操作阻塞浏览器主线程，保持地图拖拽与界面交互流畅。**后台线程将计算移出主线程，但不会消除内存开销**；Mapshaper 空间操作、GPU 几何准备、MSDF 文本图集、GeoTIFF 与 GeoPackage 各自走不同的任务通道，应按需配置并测量。
 
 ## 1. 开启 Mapshaper 数据操作的后台路由
 
