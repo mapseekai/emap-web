@@ -3,7 +3,7 @@ id: source-layer
 slug: /concepts/source-layer
 title: Sources and layers
 description: "Check source loading, layer identifiers, CRS preflight, and render-layer declarations."
-api: ["CirclePaint", "DatasetFormatPlugin", "Emap", "ExportedFormatFile", "ExportFormat", "ExportOptions", "FillPaint", "ITopologySource", "LayerLayout", "LayerPaint", "LayerSpecification", "LayerType", "LinePaint", "ReadySourceLoadPlan", "registerFormat", "ReplaceableTopologySource", "resolvePointStyle", "resolveStrokeStyle", "SourceLoadAnswers", "SourceLoadDiagnostic", "SourceLoadDiagnosticCode", "SourceLoadDraft", "SourceLoadError", "SourceLoadRequest", "SourceLoadRequirement", "SourceLoadSummary", "SourcePreflightResult", "TopologySource", "TopologySource.fromBytes", "TopologySource.fromUrl", "TopologySourceData", "TopologySourceFromBytesOptions", "TopologySourceInput", "TopologySourceOptions", "ImportResourceLimits", "ZipExtractionLimits"]
+api: ["CirclePaint", "DatasetFormatPlugin", "Emap", "ExportedFormatFile", "ExportFormat", "ExportOptions", "FillPaint", "ITopologySource", "LayerLayout", "LayerPaint", "LayerSpecification", "LayerType", "LinePaint", "ReadySourceLoadPlan", "registerFormat", "ReplaceableTopologySource", "resolvePointStyle", "resolveStrokeStyle", "SourceLoadAnswers", "SourceLoadDiagnostic", "SourceLoadDiagnosticCode", "SourceLoadDraft", "SourceLoadError", "SourceLoadRequest", "SourceLoadRequirement", "SourceLoadSummary", "SourcePreflightResult", "TopologySource", "TopologySource.fromBytes", "TopologySource.fromUrl", "TopologySourceData", "TopologySourceFromBytesOptions", "TopologySourceInput", "TopologySourceOptions", "ImportResourceLimits", "ZipExtractionLimits", "DatasetNormalizer", "EditableTopologySource", "FactoryTopologySource", "NormalizedDatasetCommit"]
 examples: ["getting-started/vector-file","getting-started/lines","getting-started/points","merge-layers"]
 stability: stable
 verifiedVersion: unreleased
@@ -75,6 +75,8 @@ if (result.status === 'ready') {
 - **External data replacement (`source.setData()`)**: Replaces the dataset inside an existing source. Because feature counts and order can change, discard old `FeatureRef` indexes and re-inspect `source.getLayers()`.
 - **Style vs. data removal**: Use `setPaintProperty()` and `setLayerVisibility()` to adjust appearance, `removeLayer()` to remove a visual presentation layer, and `removeSource()` when the underlying dataset itself is no longer needed.
 - **Export (`source.export()`)**: Serializes current source data into a `Blob` without writing back to the original file on disk.
+
+A custom source provider returns a detached `FactoryTopologySource` through `SourceFactoryContract`: either the built-in `TopologySource` or a custom `EditableTopologySource`. The workspace can install a `DatasetNormalizer` to normalize a dataset before commit. If it returns a `NormalizedDatasetCommit`, the source calls its `assertCommittable()` immediately before committing. The vector-file example below uses the built-in source and does not require these extension interfaces.
 
 ## API
 

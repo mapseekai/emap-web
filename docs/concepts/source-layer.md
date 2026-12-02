@@ -3,7 +3,7 @@ id: source-layer
 slug: /concepts/source-layer
 title: 数据源与图层
 description: "核对数据源加载、图层标识、CRS 预检和渲染图层声明。"
-api: ["CirclePaint", "DatasetFormatPlugin", "Emap", "ExportedFormatFile", "ExportFormat", "ExportOptions", "FillPaint", "ITopologySource", "LayerLayout", "LayerPaint", "LayerSpecification", "LayerType", "LinePaint", "ReadySourceLoadPlan", "registerFormat", "ReplaceableTopologySource", "resolvePointStyle", "resolveStrokeStyle", "SourceLoadAnswers", "SourceLoadDiagnostic", "SourceLoadDiagnosticCode", "SourceLoadDraft", "SourceLoadError", "SourceLoadRequest", "SourceLoadRequirement", "SourceLoadSummary", "SourcePreflightResult", "TopologySource", "TopologySource.fromBytes", "TopologySource.fromUrl", "TopologySourceData", "TopologySourceFromBytesOptions", "TopologySourceInput", "TopologySourceOptions", "ImportResourceLimits", "ZipExtractionLimits"]
+api: ["CirclePaint", "DatasetFormatPlugin", "Emap", "ExportedFormatFile", "ExportFormat", "ExportOptions", "FillPaint", "ITopologySource", "LayerLayout", "LayerPaint", "LayerSpecification", "LayerType", "LinePaint", "ReadySourceLoadPlan", "registerFormat", "ReplaceableTopologySource", "resolvePointStyle", "resolveStrokeStyle", "SourceLoadAnswers", "SourceLoadDiagnostic", "SourceLoadDiagnosticCode", "SourceLoadDraft", "SourceLoadError", "SourceLoadRequest", "SourceLoadRequirement", "SourceLoadSummary", "SourcePreflightResult", "TopologySource", "TopologySource.fromBytes", "TopologySource.fromUrl", "TopologySourceData", "TopologySourceFromBytesOptions", "TopologySourceInput", "TopologySourceOptions", "ImportResourceLimits", "ZipExtractionLimits", "DatasetNormalizer", "EditableTopologySource", "FactoryTopologySource", "NormalizedDatasetCommit"]
 examples: ["getting-started/vector-file","getting-started/lines","getting-started/points","merge-layers"]
 stability: stable
 verifiedVersion: unreleased
@@ -79,6 +79,8 @@ if (result.status === 'ready') {
 
 - **使用 `setData()` 替换外部数据**：调用 `await source.setData(...)` 会用新导入的数据整体替换该数据源的内容。由于这属于外部数据集重置而非单步可逆编辑，替换后原有的要素索引（`FeatureRef.id`）不再有效，应用需通过 `source.getLayers()` 重新核对图层结构并刷新外部持有的要素引用。
 - **区分移除渲染层与移除数据源**：不再需要某种视觉样式时调用 `map.removeLayer(renderLayerId)`；不再需要整份底层数据时调用 `map.removeSource(sourceId)`。需要将内存中的最新拓扑数据保存为文件时，请调用 `await source.export()` 获取 `Blob`。
+
+自定义数据源提供者通过 `SourceFactoryContract` 返回尚未挂载的 `FactoryTopologySource`，可以是内置的 `TopologySource`，也可以是实现了编辑契约的 `EditableTopologySource`。工作区可在提交前通过 `DatasetNormalizer` 归一化数据集。若返回 `NormalizedDatasetCommit`，数据源须在正式提交前调用其 `assertCommittable()`。下方矢量文件示例使用内置数据源，不需要实现这些扩展接口。
 
 ## API
 

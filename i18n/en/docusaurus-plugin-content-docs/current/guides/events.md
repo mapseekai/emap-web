@@ -3,7 +3,7 @@ id: events
 slug: /guides/events
 title: Events
 description: "Subscribe to map and feature events and manage filters and listener lifecycles."
-api: ["CameraEvent", "Emap", "EmapEventMap", "EventDispatcher", "EventListener", "FeatureEvent", "FeatureEventFilter"]
+api: ["CameraEvent", "Emap", "EmapEventMap", "EventDispatcher", "EventListener", "FeatureEvent", "FeatureEventFilter", "HandlerConstructor"]
 examples: ["feature-attributes","interaction-handlers"]
 stability: stable
 verifiedVersion: unreleased
@@ -68,6 +68,8 @@ map.on('feature:click', { source: 'parcels', layers: ['lots'] }, (event) => {
 ## Combine diagnostic events with explicit error checking
 
 Diagnostic events such as `error`, `validationfailed`, and `workerjobend` are useful for global status bars and logging, but they do not replace `try/catch` blocks or `OpResult.ok` checks at your call site. Always check the return value of `map.ops.*` or `transaction.commit()` to confirm whether a data change was committed.
+
+Interaction handlers are distinct from event listeners. A plugin can call `ctx.interaction.require(name, HandlerClass)` to obtain a registered handler by name. The second argument conforms to `HandlerConstructor` and checks the instance type at runtime. The interaction example below shows how to use the drag-pan and scroll-zoom handlers.
 
 ## Runnable examples
 
