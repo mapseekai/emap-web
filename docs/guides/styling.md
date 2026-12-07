@@ -116,29 +116,28 @@ map.removeLayerSymbol('poi'); // 同时去掉附属文字/图标，保留父图�
 
 附属 `symbol` 会自动沿用父图层的数据源、显示过滤条件（`filter`）和图层顺序。调用 `removeLayerSymbol('poi')`（或 `setLayerSymbol('poi', null)`）只会清除附属的图标与文字，不会删除底层的 `poi` 圆点图层。在上线前，建议在目标设备像素比（DPR）和窄屏视口下检查文字碰撞避让、图标锚点（`icon-anchor`）与偏移效果。
 
-### 按需加载预生成的字体字形
+### 通过 HTTP(S) 加载文字字形 {#online-glyphs}
 
-不需要提前知道房间名或地名。用项目安装的 eMAP 把**字体本身**切成 MSDF 分片，随应用一起发布整个输出目录。默认生成内置 Noto Sans SC 常规字重的所有可绘制字形，包括字体排版产生的连字。
+<span id="按需加载预生成的字体字形" />
 
-```bash
-pnpm exec emap-glyph-pack public/fonts/map
-```
+文字注记和测量读数使用 MapLibre 格式的 PBF 字形。创建地图时，通过 `glyphs` 指定包含 `{fontstack}` 和 `{range}` 的绝对 HTTP(S) URL 模板，并通过 `defaultFontStack` 指定服务提供的字体：
 
 ```ts
+import { Emap } from '@mapseekai/emap';
+
 const map = await Emap.create({
   container: 'map',
-  renderer: 'webgl2',
-  msdfGlyphPackUrl: '/fonts/map/manifest.json',
+  glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  defaultFontStack: ['Noto Sans Regular'],
 });
 ```
 
-WebGL2 和 WebGPU 用 HarfBuzz 排版新文字，再根据实际字体文件和字形编号加载当前注记需要的分片。换数据、切换楼层或编辑名称都不需要重新生成字库。未配置地址的地图沿用原来的动态生成流程，Canvas2D 不请求这些资源。
+单个图层可通过 `label.fontStack` 或 `symbol.layout['text-font']` 选择字体。例如，在添加上面的 `poi` 图层后，调用 `map.setLayerLabel('poi', { field: 'name', fontStack: ['Noto Sans Bold'] })` 为其注记选用粗体。测量读数使用 `defaultFontStack`。省略默认字体栈时使用 `['Open Sans Regular', 'Arial Unicode MS Regular']`。请确认字形服务提供所选字体栈和数据所需的字符，跨域托管时配置 CORS。已加载的 MapLibre 底图或样式叠加层也可以提供 `glyphs`，移除样式后恢复地图的配置。
 
-使用项目自己的字体可运行 `pnpm exec emap-glyph-pack public/fonts/map --font MyFont.ttf`。生成器会复制用于排版的字体，支持 TTF、OTF、WOFF1；默认图层只需上面的清单地址。请确认字体允许随项目分发并附上它的许可。内置字体可用 `--family`（`sans-serif`、`serif`、`monospace`）和 `--weight`（400、700）选择。默认距离场范围为 32；宽描边可用重复的 `--range` 将相应档位一起生成，例如 `--range 32 --range 64`。内置字体选项与字重也可重复。
+WebGL2、WebGPU 与 Canvas2D 均按需获取每组 256 个码点的字形分片，并在同一地图内共享缓存。缺少字形或文本需要当前管线无法处理的上下文塑形时，相应注记会被跳过。未配置字形端点时地图仍可绘制几何，首次需要文字时会发出 `error` 事件。
 
-随 MSDF Worker 部署同版的 `msdf/`，包括 `assets.sha256`。清单可以重定向到版本目录，项目字体和分片都相对于最终清单地址加载。更换字体、字重、描边范围或 SDK 字形资源时，生成到新的版本目录，发布完成后切换清单入口。等旧客户端退出后即可回收旧目录。跨域托管时请为资源配置 CORS。
-
-每张地图最多同时下载 6 个分片。一次布局为未命中的分片合计等待最多 2 秒，已到达的字形继续使用，剩余字形交给 Worker 生成。首次读取清单遇到临时网络错误或 5xx 响应时，本次布局回退，30 秒后的新布局可以重试。自选字体的原始字体文件也用于排版，需随清单完整部署。[文字注记示例](/mapseekai/emap/examples/labels/)
+- [运行文字注记示例](/mapseekai/emap/examples/labels/)
+- [MapLibre 字形格式](https://maplibre.org/maplibre-style-spec/glyphs/)
 
 ## 4. 跨渲染后端的显示验证
 

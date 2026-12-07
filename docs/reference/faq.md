@@ -31,7 +31,7 @@ verifiedVersion: unreleased
 画布存在但没有绘制出任何图形时，逐一核对以下五个环节：
 
 1. **是否等待了全部异步步骤**：确认 `TopologySource.fromBytes()` / `fromUrl()` 和 `map.addSource()` 都已经 `await` 完成，之后才调用 `map.addLayer()`。
-2. **核对三种 ID 是否拼写一致**：渲染图层的 `source` 必须等于 `addSource(id, source)` 注册的 ID；多图层数据源的 `source-layer` 必须等于 `source.getLayers()` 中的数据图层名称。
+2. **核对三种 ID 是否拼写一致**：渲染图层的 `source` 必须等于 `addSource(id, source)` 注册的 ID；多图层数据源的 `source-layer` 应对应 `source.getLayers()` 中的图层 UUID 或源内唯一名称。
 3. **是否将相机定位到了数据范围**：如果数据位于北京而默认相机还在 `(0, 0)`，画布自然看起来是空的。请调用 `const bounds = source.getExtent(); if (bounds.hasBounds()) map.fitBounds(bounds)` 将视口移至数据所在区域。
 4. **检查图层可见性与过滤条件**：确认未调用 `setLayerVisibility(id, 'none')`，图层 `paint` 的不透明度（`opacity`）不为 `0`，且图层 `filter` 没有把所有记录过滤掉。详见[数据源与图层](../concepts/source-layer.md)。
 

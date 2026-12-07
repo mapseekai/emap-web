@@ -68,7 +68,6 @@ TypeScript 项目的 `tsconfig.json` 配置示例请参见[安装与环境配置
 | 启用的能力 | 需要部署并核对的静态资源文件 |
 | --- | --- |
 | Mapshaper 后台空间操作（`useWorker`） | `emap-worker.js` 以及同级目录下的 `mapshaper-vendor.js`（或 `.mjs`） |
-| GPU 渲染文字标注（MSDF） | `emap-msdf-worker.js` 及配套的 `msdf/` 字体图集资源 |
 | GPU 渲染几何准备 | `emap-geometry-worker.js` |
 | 本地 GeoTIFF 影像按窗口读取 | `emap-geotiff-worker.js` |
 | 本地 GeoPackage 矢量导入 | `emap-geopackage-worker.js`、配套 vendor 脚本及 `sql-wasm.wasm` |
@@ -79,6 +78,13 @@ TypeScript 项目的 `tsconfig.json` 配置示例请参见[安装与环境配置
 
 - **构建版本一致**：所有 Worker 脚本与 vendor 文件必须与主线程安装的 `@mapseekai/emap` 来自同一版本构建。
 - **校验真实响应内容而非仅看 HTTP 200**：单页应用（SPA）服务器常将未匹配到的静态路径回退到 `index.html`（状态码仍为 200，但返回 `text/html`），导致 Worker 启动报语法错误或 WASM 报 `magic word` 错误。请确认子路径 `baseUrl`、MIME 类型（`application/javascript` / `application/wasm`）、CORS 头与 CSP（如 `worker-src`、`wasm-unsafe-eval`）配置正确。
+
+## 从 0.15 升级到 0.16 {#upgrade-to-0-16}
+
+- **文字注记和测量读数**。移除 0.15 中的 `msdfWorkerUrl` 及共享 Worker 运行时的 `urls.msdf`，停止复制 `msdf/`。如试用过预生成字形分片，也请移除 `msdfGlyphPackUrl` 和 `emap-glyph-pack` 构建步骤。在 0.16 中配置 [`glyphs` 和字体栈](../guides/styling.md#online-glyphs)，通过 HTTP(S) 提供 MapLibre PBF 字形。
+- **原生数据图层**。拾取、查询和选择集返回的 `FeatureRef.layer` 现在是[数据图层的 UUID](../concepts/source-layer.md#native-layer-ids)。用源图层的 `id` 比较身份，用 `name` 显示图层名称。
+- **事务**。调用 [`map.beginTransaction()`](../guides/editing.md) 创建事务，需要标注类型时使用 `import type { Transaction } from '@mapseekai/emap'`。
+- **自定义事件**。为 `on`、`once` 或 `off` 显式指定泛型时，传入[事件名和载荷类型](../guides/events.md#custom-events)，例如 `map.on<'app:refresh', RefreshPayload>(...)`。内置事件的类型由事件名推断。
 
 ## 4. 上线前真机验证建议
 

@@ -25,10 +25,22 @@ Keeping these three identifiers distinct avoids the most common configuration er
 | Identifier | Example | Where it is used |
 | --- | --- | --- |
 | **Map source ID** | `'districts'` | `map.addSource(id, source)`, render layer `source`, `map.ops` `{ source }`, `FeatureRef.source` |
-| **Data-layer ID (or name)** | `'districts'` | Render layer `'source-layer'`, `map.ops` `{ target }`, `FeatureRef.layer`, `feature:click` filter `layers` |
+| **Data-layer UUID** | Source layer's `id` | `FeatureRef.layer`, render layer `'source-layer'`, `map.ops` `{ target }`, feature event filter `layers` |
 | **Render-layer ID** | `'district-fill'` | `map.addLayer({ id })`, `setPaintProperty(id, ...)`, `setLayerVisibility(id, ...)`, `iterFiltered(id)` |
 
 If you omit `'source-layer'` on a `LayerSpecification`, Emap defaults to the first data layer in that source. Whenever a file can contain multiple data layers (such as TopoJSON, GeoPackage, or multi-layer archives), specify `'source-layer'` explicitly rather than relying on import order.
+
+### Read native data-layer UUIDs {#native-layer-ids}
+
+```ts
+const dataLayers = map.getSource('districts')?.getLayers() ?? [];
+for (const { id, name } of dataLayers) {
+  console.log(id, name); // UUID for identity, name for display
+}
+const renderLayers = map.getLayers(); // Render-layer specifications
+```
+
+Native data-layer UUIDs survive renames, reordering, and workspace snapshots. Ordinary file exports omit these IDs. Read them again after replacing data with `setData()`. The `source-layer` and `target` options and feature event filters also accept unique display names within the source when the names are not UUID-shaped. To find the UUID of a layer with a UUID-shaped name, look up the layer with `map.layers.resolve('districts', { name })` and read its `id`.
 
 ## Load a source and add a render layer
 

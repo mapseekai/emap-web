@@ -50,7 +50,7 @@ When translating or transforming selected polygons, Emap splits arcs shared with
 <span id="one-shot-operations" />
 <span id="make-several-operations-one-action" />
 
-Use `map.beginTransaction()` to combine multiple data or attribute edits into a single undo step. If any intermediate operation fails, roll back the transaction so the workspace is never left in a partially mutated state:
+Use `map.beginTransaction()` to combine multiple data or attribute edits into a single undo step. If any intermediate operation fails, roll back the transaction so the workspace is never left in a partially mutated state. The SDK exports `Transaction` as a TypeScript type. Use `import type` for annotations.
 
 ```ts
 const tx = map.beginTransaction();

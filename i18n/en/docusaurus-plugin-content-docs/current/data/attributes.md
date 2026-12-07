@@ -20,10 +20,14 @@ Feature attribute records align with geometry by feature index (`id`) within a d
 
 <span id="change-feature-properties" />
 
-Pass a `FeatureRef` (`{ source, layer, id }`) to `map.features.get()` to inspect a feature's attributes:
+Pass a `FeatureRef` (`{ source, layer, id }`) with the [native data-layer UUID](../concepts/source-layer.md#native-layer-ids) to `map.features.get()` to inspect a feature's attributes:
 
 ```ts
-const feature = map.features.get({ source: 'main', layer: 'districts', id: 3 });
+const layerId = map.layers.resolve('main', { name: 'districts' })?.id;
+if (!layerId) throw new Error('Data layer districts was not found');
+
+const ref = { source: 'main', layer: layerId, id: 3 };
+const feature = map.features.get(ref);
 console.log(feature?.properties);
 ```
 
@@ -31,11 +35,11 @@ console.log(feature?.properties);
 
 ## Update properties with undo support
 
-Use `map.attributes.setFeatureProperties()` to patch one or more fields on a feature and record an undoable edit step:
+Pass the same `ref` to `map.attributes.setFeatureProperties()` to patch fields and record an undoable edit:
 
 ```ts
 const result = map.attributes.setFeatureProperties(
-  { source: 'main', layer: 'districts', id: 3 },
+  ref,
   { name: 'Central district', population: 120000 },
 );
 if (!result.ok) console.error(result.error);

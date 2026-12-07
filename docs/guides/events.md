@@ -56,16 +56,32 @@ map.off('moveend', onMoveEnd);
 下面示例假设地图已注册 `parcels` 数据源及其内部的 `lots` 数据图层，当用户点击该图层上的要素时将其选中：
 
 ```ts
-map.on('feature:click', { source: 'parcels', layers: ['lots'] }, (event) => {
+const lotLayerId = map.layers.resolve('parcels', { name: 'lots' })?.id;
+if (!lotLayerId) throw new Error('未找到 lots 数据图层');
+
+map.on('feature:click', { source: 'parcels', layers: [lotLayerId] }, (event) => {
   map.select([event.ref]);
 });
 ```
 
 在使用要素事件时，请注意以下三个细节：
 
-1. **过滤器中的 `layers` 是数据图层 ID**：请填写数据源内部的数据图层名称（如 `'lots'`），不要填写 `addLayer()` 时的渲染图层 ID（如 `'parcel-fill'`）。
+1. **过滤器中的 `layers`** 使用源内的[数据图层 UUID](../concepts/source-layer.md#native-layer-ids)。事件返回的 `ref.layer` 包含同一个 UUID。
 2. **坐标字段语义**：要素事件载荷同时提供画布本地像素坐标 `point` 和数据坐标 `lngLat`（尽管字段名为 `lngLat`，其数值始终采用当前项目的 CRS 坐标）。
 3. **合理控制悬停开销**：`mousemove` 在画布空白处移动也会触发；`feature:hover` 在指针位于要素上方移动时持续触发。如果你只需要在鼠标移入或移出要素时切换高亮或 Tooltip，请优先使用 `feature:enter` 和 `feature:leave`，避免在每次像素移动时重复重绘外部组件。
+
+## 订阅自定义事件 {#custom-events}
+
+内置事件会根据事件名推断载荷。为自定义事件显式标注类型时，`on`、`once` 和 `off` 的第一个泛型参数是事件名，第二个是载荷类型。自定义事件请使用应用自己的命名空间，`feature:` 前缀保留给内置要素事件。
+
+```ts
+type RefreshPayload = { sourceId: string };
+
+const onRefresh = ({ sourceId }: RefreshPayload) => console.log(sourceId);
+map.on<'app:refresh', RefreshPayload>('app:refresh', onRefresh);
+map.fire('app:refresh', { sourceId: 'parcels' });
+map.off<'app:refresh', RefreshPayload>('app:refresh', onRefresh);
+```
 
 ## 4. 正确区分诊断事件与操作返回值
 

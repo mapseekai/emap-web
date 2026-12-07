@@ -61,7 +61,7 @@ verifiedVersion: unreleased
 `FeatureEvent` 与 `FeatureEventFilter` 契约：
 
 - **载荷字段**：包含命中的要素引用 `ref`（`{ source, layer, id }`）、相对于 Canvas 左上角的本地像素坐标 `point`、当前项目 CRS 下的地图坐标 `lngLat`（注意字段名虽为 `lngLat`，但其数值始终遵循当前地图 CRS），以及原始鼠标事件 `originalEvent`。
-- **过滤器（`FeatureEventFilter`）**：订阅 `feature:*` 事件时可作为第二个参数传入 `{ source, layers }`。其中 `source` 是地图数据源 ID，**`layers` 是数据源内部的数据图层 ID 数组（切勿传入渲染图层 ID）**。
+- **过滤器（`FeatureEventFilter`）**：订阅 `feature:*` 事件时可作为第二个参数传入 `{ source, layers }`。其中 `source` 是地图数据源 ID，`layers` 接受源内的[数据图层 UUID](../concepts/source-layer.md#native-layer-ids)。原生图层的 UUID 也包含在返回的 `ref.layer` 中。
 - **性能建议**：`PointerMoveEvent` 的要素命中字段在空白处为空；如果业务只需在悬停进入/离开要素时切换高亮或气泡，请优先监听 `feature:enter` 与 `feature:leave`，避免在高频 `mousemove` / `feature:hover` 中执行重度查询。
 
 ## 4. 运行时诊断与验证事件

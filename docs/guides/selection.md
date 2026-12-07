@@ -20,32 +20,32 @@ verifiedVersion: unreleased
 
 <span id="要素引用" />
 
-每个要素引用 `FeatureRef` 由三个字段组成：`source`（地图数据源 ID）、`layer`（数据图层名称或 ID）和 `id`（要素在该数据图层内的从 0 开始的索引）。
+每个要素引用 `FeatureRef` 由三个字段组成：`source`（地图数据源 ID）、`layer`（[原生数据图层 UUID](../concepts/source-layer.md#native-layer-ids)）和 `id`（要素在该数据图层内的从 0 开始的索引）。
 
-以下示例演示如何通过代码将 `parcels` 数据源 `lots` 图层中的第 42 号要素加入选择集、读取当前选择集以及清空选择：
+以下示例演示如何通过代码将 `parcels` 数据源 `lots` 图层中的索引为 42 的要素加入选择集、读取当前选择集以及清空选择：
 
 ```ts
-const refs = [{ source: 'parcels', layer: 'lots', id: 42 }];
+const lotLayerId = map.layers.resolve('parcels', { name: 'lots' })?.id;
+if (!lotLayerId) throw new Error('未找到 lots 数据图层');
+
+const refs = [{ source: 'parcels', layer: lotLayerId, id: 42 }];
 map.select(refs, { mode: 'add' });
 const selected = map.getSelection();
 map.deselect(refs);
 map.clearSelection();
 ```
 
-使用 `FeatureRef` 时请注意两个关键边界：
-
-1. **`layer` 是数据图层 ID**：请填写数据源内的数据图层名称（如 `'lots'`），切勿填入 `addLayer()` 使用的渲染图层 ID（如 `'parcel-fill'`）。
-2. **`id` 是运行时位置索引**：当执行要素删除、合并、重排或调用 `setData()` 替换整个数据集后，要素在图层内的索引可能发生变化。若需要在外部业务状态中持久化关联某个要素，请将稳定的业务主键保存在要素属性字段中，并在数据变更后重新查询定位。
+执行要素删除、合并、重排或数据替换后，`FeatureRef.id` 可能变化。若需在业务状态中持久关联要素，请将业务主键保存在要素属性字段中，并在数据变更后重新查询。
 
 ## 2. 启用点击选择（ClickSelect）
 
 <span id="点击选择" />
 
-通过配置并启用 `map.clickSelect` Handler，用户可以直接在画布上点击选中要素，并配合键盘修饰键（Modifiers）执行加选或反选：
+复用上面查询到的 `lotLayerId` 配置并启用 `map.clickSelect`。用户可通过点击选中要素，并使用修饰键加选或反选：
 
 ```ts
 map.clickSelect.setOptions({
-  layers: ['lots'],
+  layers: [lotLayerId],
   modifiers: { replace: 'none', add: 'shift', toggle: 'shift+alt' },
 });
 map.clickSelect.enable();
@@ -57,7 +57,7 @@ map.clickSelect.enable();
 - **按住 `Shift` 点击**：将点击到的要素追加到当前选择集（`add`）。
 - **按住 `Shift + Alt` 点击**：切换目标要素的选中状态（`toggle`）。
 
-注意：选择 Handler 的 `source` 选项目前不能作为可靠的命中过滤器；如果多个数据源中存在同名的数据图层，建议在监听选中或点击事件时根据 `ref.source` 自行二次筛选。
+多个数据源存在同名图层时，在 `layers` 中使用目标图层的 UUID 即可限定选择范围。
 
 ## 3. 启用矩形框选与自由套索选择
 
@@ -68,7 +68,7 @@ map.clickSelect.enable();
 
 ```ts
 map.boxSelect.disable();
-map.lassoSelect.setOptions({ layers: ['lots'], includeIntersecting: true });
+map.lassoSelect.setOptions({ layers: [lotLayerId], includeIntersecting: true });
 map.lassoSelect.enable();
 ```
 

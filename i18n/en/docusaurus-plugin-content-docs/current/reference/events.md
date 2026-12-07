@@ -56,7 +56,7 @@ A `data` event indicates an in-memory workspace change, not confirmation that an
 | `feature:leave` | Pointer leaves the previously hit feature |
 
 - **`FeatureEvent` payload**: Contains `ref` (`{ source, layer, id }`), `point` (local canvas pixels as `{ x, y }`), `lngLat` (coordinates in the **active project CRS**, regardless of whether the CRS is geographic or projected), and `originalEvent`.
-- **`FeatureEventFilter`**: When passing `{ source, layers }` as the second argument to `map.on('feature:click', filter, listener)`, `source` is a map source ID and `layers` is an array of **data-layer IDs** (not render-layer IDs).
+- **`FeatureEventFilter`**: When passing `{ source, layers }` as the second argument to `map.on('feature:click', filter, listener)`, `source` is a map source ID and `layers` accepts [data-layer UUIDs](../concepts/source-layer.md#native-layer-ids) within that source. For native layers the event returns the UUID in `ref.layer`.
 - Prefer `feature:enter` and `feature:leave` for hover UI updates, and keep `mousemove` callbacks lightweight.
 
 ## Diagnostic and validation events

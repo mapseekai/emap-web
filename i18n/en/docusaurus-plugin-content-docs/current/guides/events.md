@@ -54,16 +54,32 @@ See [Events reference](../reference/events.md) for the exact payload structure o
 
 ## Filter feature events by source and data layer
 
-When listening to `feature:click`, `feature:hover`, `feature:enter`, or `feature:leave`, you can pass a `FeatureEventFilter` as the second argument. The `layers` array filters by **data-layer IDs** inside the source, not render-layer IDs:
+When listening to `feature:click`, `feature:hover`, `feature:enter`, or `feature:leave`, you can pass a `FeatureEventFilter` as the second argument. Use the [data-layer UUID](../concepts/source-layer.md#native-layer-ids) in the `layers` array to select one source layer. The event returns the same UUID in `ref.layer`.
 
 ```ts
-map.on('feature:click', { source: 'parcels', layers: ['lots'] }, (event) => {
+const lotLayerId = map.layers.resolve('parcels', { name: 'lots' })?.id;
+if (!lotLayerId) throw new Error('Data layer lots was not found');
+
+map.on('feature:click', { source: 'parcels', layers: [lotLayerId] }, (event) => {
   map.select([event.ref]);
 });
 ```
 
 - Every `FeatureEvent` carries `ref` (`{ source, layer, id }`), canvas pixel coordinates (`point`), data coordinates (`lngLat`, expressed in the active project CRS), and `originalEvent`.
 - `mousemove` fires across the entire canvas (including empty space), whereas `feature:hover` fires only when the pointer hits a feature. Prefer `feature:enter` and `feature:leave` for hover state transitions so you do not rebuild UI components on every pixel of pointer movement.
+
+## Subscribe to custom events {#custom-events}
+
+Built-in events infer their payload from the event name. For a custom event with explicit type arguments, pass the event name first and the payload type second to `on`, `once`, or `off`. Use your application's own namespace for custom events. The `feature:` prefix is reserved for built-in feature events.
+
+```ts
+type RefreshPayload = { sourceId: string };
+
+const onRefresh = ({ sourceId }: RefreshPayload) => console.log(sourceId);
+map.on<'app:refresh', RefreshPayload>('app:refresh', onRefresh);
+map.fire('app:refresh', { sourceId: 'parcels' });
+map.off<'app:refresh', RefreshPayload>('app:refresh', onRefresh);
+```
 
 ## Combine diagnostic events with explicit error checking
 

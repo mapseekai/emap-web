@@ -26,10 +26,22 @@ import DocsDiagram from '@site/src/components/DocsDiagram';
 | 标识类型 | 典型示例 | 在哪些 API 参数中使用 |
 | --- | --- | --- |
 | **地图数据源 ID（Source ID）** | `'districts'` | `map.addSource(id, source)`、渲染图层的 `source`、`map.ops.*` 的 `source`、`FeatureRef.source` |
-| **数据图层 ID / 名称（Data Layer ID）** | `'lots'` 或 `'districts'` | 渲染图层的 `source-layer`、`map.ops.*` 的 `target`、事件过滤器的 `layers`、`FeatureRef.layer` |
+| **数据图层 UUID（Data-layer UUID）** | 源图层的 `id` | `FeatureRef.layer`、渲染图层的 `source-layer`、`map.ops.*` 的 `target`、要素事件过滤器的 `layers` |
 | **渲染图层 ID（Render Layer ID）** | `'district-fill'` | `map.addLayer({ id })`、`setPaintProperty(id, ...)`、`setLayerVisibility(id, ...)`、`removeLayer(id)` |
 
 > **省略 `source-layer` 时的默认行为**：一个 `TopologySource` 内部可以包含多个数据图层（例如导入了含多张表的 GeoPackage 或多图层 TopoJSON）。如果在 `map.addLayer()` 时省略了 `source-layer` 字段，渲染图层会默认绑定该数据源内的**第一个数据图层**。对于多图层数据源，建议始终显式指定 `source-layer`，不要依赖文件内部图层的排列顺序。
+
+### 读取原生数据图层的 UUID {#native-layer-ids}
+
+```ts
+const dataLayers = map.getSource('districts')?.getLayers() ?? [];
+for (const { id, name } of dataLayers) {
+  console.log(id, name); // UUID 用于标识，名称用于显示
+}
+const renderLayers = map.getLayers(); // 渲染图层声明
+```
+
+原生数据图层的 UUID 会随重命名、图层重排和工作区快照保存。普通文件导出不会保存这些 ID，使用 `setData()` 替换数据后应重新读取。其中 `source-layer`、`target` 和要素事件过滤器也接受源内唯一且非 UUID 格式的显示名称。要按显示名称查找 UUID 格式的名称，可调用 `map.layers.resolve('districts', { name })` 获取图层的 `id`。
 
 ## 2. 标准加载与渲染流程
 

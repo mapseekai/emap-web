@@ -34,8 +34,8 @@ verifiedVersion: unreleased
 Emap 默认使用 `webgl2` 渲染后端；`canvas2d` 适合小数据量或无 GPU 加速环境的兼容性兜底，`webgpu` 则面向支持 WebGPU 适配器与安全上下文的现代设备。
 
 - 渲染后端在 `Emap.create()` 时确定，运行期切换后端需要销毁旧实例并重新创建地图。
-- GPU 几何准备 Worker（`geometryWorkerUrl`）与 MSDF 字体图集 Worker（`msdfWorkerUrl`）独立于 Mapshaper 的 `useWorker` 开关。
-- 评估渲染帧率时，请将首次缓冲区上传、多边形三角化、字体图集生成和首次 Shader 编译等**冷启动开销**与后续平滑拖拽的**稳态帧率**区分开来。
+- GPU 几何准备 Worker（`geometryWorkerUrl`）独立于 Mapshaper 的 `useWorker` 开关。
+- 分别记录首次几何可见时间、[在线字形](../guides/styling.md#online-glyphs)冷缓存下首次文字可见时间和稳定拖拽时的帧率。三角化、首次缓冲区上传与 Shader 编译影响冷启动，字形网络请求、解码和图集上传还会影响文字出现的时间。
 
 ## 4. 调整显示细节（LOD）与简化策略
 

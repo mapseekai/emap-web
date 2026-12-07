@@ -11,7 +11,7 @@ verifiedVersion: unreleased
 
 # Configure Web Workers
 
-Web Workers offload heavy Mapshaper operations, GPU geometry preparation, MSDF text atlas generation, GeoPackage imports, and GeoTIFF decoding from the browser main thread. Each subsystem uses its own Worker script and configuration, and background tasks still consume browser memory for transfers and snapshots.
+Web Workers offload heavy Mapshaper operations, GPU geometry preparation, GeoPackage imports, and GeoTIFF decoding from the browser main thread. Each subsystem uses its own Worker script and configuration, and background tasks still consume browser memory for transfers and snapshots.
 
 ## Route Mapshaper data operations
 
@@ -33,7 +33,7 @@ const routedMap = await Emap.create({
 await routedMap.dispose();
 ```
 
-Make sure `/assets/emap-worker.js` (and `mapshaper-vendor.js` in the same directory) are deployed and reachable. You can also provide a custom `workerRouting` callback to override routing decisions per command.
+Make sure `/assets/emap/emap-worker.js` (and `mapshaper-vendor.js` in the same directory) are deployed and reachable. You can also provide a custom `workerRouting` callback to override routing decisions per command.
 
 ## Share a unified Worker runtime across maps
 
@@ -48,7 +48,6 @@ const runtime = createEmapWorkerRuntime({
   urls: {
     mapshaper: '/assets/emap/emap-worker.js',
     geometry: '/assets/emap/emap-geometry-worker.js',
-    msdf: '/assets/emap/emap-msdf-worker.js',
     geotiff: '/assets/emap/emap-geotiff-worker.js',
     geopackage: '/assets/emap/emap-geopackage-worker.js',
   },
@@ -64,8 +63,8 @@ await runtime.dispose();
 
 <span id="publish-worker-assets" />
 
-- **Version alignment**: Every Worker script (`emap-worker.js`, `emap-geometry-worker.js`, `emap-msdf-worker.js`, `emap-geotiff-worker.js`, `emap-geopackage-worker.js`), `mapshaper-vendor.js`, and WASM asset must come from the exact same `@mapseekai/emap` build version.
-- **Independent GPU Workers**: `geometryWorkerUrl` and `msdfWorkerUrl` accelerate GPU geometry preparation and text rendering independently of `useWorker`.
+- **Version alignment**: Every Worker script (`emap-worker.js`, `emap-geometry-worker.js`, `emap-geotiff-worker.js`, `emap-geopackage-worker.js`), `mapshaper-vendor.js`, and WASM asset must come from the exact same `@mapseekai/emap` build version.
+- **GPU geometry preparation** uses a Worker configured with `geometryWorkerUrl` independently of Mapshaper's `useWorker` setting. For text labels, the browser fetches glyphs from an HTTP(S) endpoint. See [Online glyphs](./styling.md#online-glyphs).
 - **Verify HTTP responses in production**: Single-page application (SPA) hosts often return `index.html` with HTTP status `200` for missing static asset URLs. Trigger a real Worker task in your production preview and verify that the browser receives `application/javascript` and `application/wasm` responses.
 
 ### Copy package assets
@@ -78,7 +77,6 @@ cp node_modules/@mapseekai/emap/dist/*-worker.js \
   node_modules/@mapseekai/emap/dist/mapshaper-vendor.js \
   node_modules/@mapseekai/emap/dist/mapshaper-vendor.mjs \
   node_modules/@mapseekai/emap/dist/sql-wasm.wasm public/assets/emap/
-cp -R node_modules/@mapseekai/emap/dist/msdf public/assets/emap/
 ```
 
 Repeat the copy after upgrading `@mapseekai/emap`, or add an equivalent step to your build. Adjust the URLs above if the application is hosted under a subpath.

@@ -97,33 +97,32 @@ map.removeLayerSymbol('poi');
 
 Attached symbols inherit the parent render layer's display filter and drawing order. Calling `map.removeLayerSymbol('poi')` removes only the symbol attachment while keeping the `'poi'` circle layer intact.
 
-### Load prebuilt font glyphs on demand
+### Load text glyphs over HTTP(S) {#online-glyphs}
 
-Room and place names do not have to be known at build time. Generate MSDF shards from the **font itself** with the project's installed eMAP package. Publish the entire output directory. By default the CLI processes every drawable glyph in the bundled regular Noto Sans SC, including substitutions such as ligatures.
+<span id="load-prebuilt-font-glyphs-on-demand" />
 
-```bash
-pnpm exec emap-glyph-pack public/fonts/map
-```
+Labels and measurement readouts use MapLibre PBF glyphs. When creating a map, set `glyphs` to an absolute HTTP(S) URL template containing `{fontstack}` and `{range}`. Set `defaultFontStack` to fonts published by the service:
 
 ```ts
+import { Emap } from '@mapseekai/emap';
+
 const map = await Emap.create({
   container: 'map',
-  renderer: 'webgl2',
-  msdfGlyphPackUrl: '/fonts/map/manifest.json',
+  glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  defaultFontStack: ['Noto Sans Regular'],
 });
 ```
 
-WebGL2 and WebGPU shape each new string with HarfBuzz, then fetch only the shards needed by the placed labels, keyed by physical font file and glyph ID. Changing data, floors or names requires no rebuild. Maps without a manifest keep generating glyphs on demand. Canvas2D does not request the catalog.
+Set `label.fontStack` or `symbol.layout['text-font']` to choose fonts for an individual layer. For example, after adding the `poi` layer above, use `map.setLayerLabel('poi', { field: 'name', fontStack: ['Noto Sans Bold'] })` to draw its labels in bold. Measurement readouts use `defaultFontStack`. If omitted, the default stack is `['Open Sans Regular', 'Arial Unicode MS Regular']`. Make sure the service serves the selected font stacks and the characters in your data. Enable CORS for cross-origin hosting. A loaded MapLibre basemap or style overlay can also supply `glyphs`. Removing the style restores the map's configuration.
 
-For your own font, run `pnpm exec emap-glyph-pack public/fonts/map --font MyFont.ttf`. The output includes the TTF, OTF or WOFF1 file used for shaping. The default label style needs only the manifest URL above. Supply the license and check redistribution rights for your font. For bundled fonts choose `--family` (`sans-serif`, `serif`, `monospace`) and `--weight` (400 or 700). The default distance range is 32. For wider halos include additional tiers, for example `--range 32 --range 64`. Family and weight options can also be repeated.
+WebGL2, WebGPU, and Canvas2D fetch glyph ranges of 256 code points on demand and share the cache within each map. The renderer skips labels when glyphs are missing or the text requires unsupported contextual shaping. If no glyph endpoint is configured, geometry still renders and the map emits an `error` event when text is first needed.
 
-Deploy the matching `msdf/` directory, including `assets.sha256`, beside the MSDF worker. A manifest may redirect to a version directory. Project fonts and shards resolve relative to the final manifest URL. When fonts, weights, halo ranges or SDK font assets change, generate a new version directory and switch the manifest entry after publishing it. Retire the old directory once its clients have moved over. Enable CORS for cross-origin assets.
-
-Each map downloads up to six shards at a time. A layout waits up to two seconds in total for missing shards, keeps the glyphs that arrived and asks the worker to generate the rest. If the manifest fails with a temporary network or server error, the current layout falls back and a new layout can retry after 30 seconds. Deploy the original project font alongside the manifest so the worker can shape text. [Label example](/mapseekai/emap/examples/labels/)
+- [Run the label example](/mapseekai/emap/examples/labels/)
+- [MapLibre glyph format](https://maplibre.org/maplibre-style-spec/glyphs/)
 
 ## Check rendering consistency across backends
 
-`canvas2d`, `webgl2`, and `webgpu` share the same layer specification API, but texture loading, MSDF font rendering, and display LOD pipelines differ internally. When diagnosing a visual discrepancy, keep the dataset and camera fixed and test base paint, labels, and symbols one by one. See [Performance](../recipes/performance.md) for display LOD settings.
+`canvas2d`, `webgl2`, and `webgpu` share the same layer specification API, but texture loading, antialiasing, and display LOD can vary across backends. When diagnosing a visual discrepancy, keep the dataset and camera fixed and test base paint, labels, and symbols one by one. See [Performance](../recipes/performance.md) for display LOD settings.
 
 ## Runnable examples
 
