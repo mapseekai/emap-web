@@ -22,7 +22,7 @@ Emap strictly separates **spatial data storage**, **visual presentation**, and *
 
 <span id="core-levels" />
 
-An `Emap` instance coordinates workspace services. A `TopologySource` holds a topology dataset containing one or more **data layers** (geometry plus attributes). A `LayerSpecification` (**render layer**) references a source ID and an optional data-layer ID (`source-layer`) to define how that data is drawn:
+An `Emap` instance coordinates workspace services. A `TopologySource` holds a topology dataset containing one or more **data layers** (geometry plus attributes). A `LayerSpecification` (**render layer**) references a source ID and an optional data-layer selector (`source-layer`) to define how that data is drawn:
 
 <DocsDiagram name="data-model" language="en" alt="A map manages sources, render layers and selection. Sources own datasets with shared arcs and data layers; render layers and selection reference data layers." />
 
@@ -38,7 +38,7 @@ Because presentation is decoupled from storage:
 <span id="more-event-parameters" />
 
 - **Project CRS vs. canvas pixels**: Dataset coordinates and camera centers use the map's active project CRS, while pointer events and hit testing use local canvas pixels. `map.project()` and `map.unproject()` convert between project coordinates and canvas pixels without altering data; `await map.reproject()` transforms dataset coordinates into a new CRS.
-- **Positional `FeatureRef`**: A feature reference `{ source, layer, id }` identifies a feature by its zero-based index (`id`) inside a data layer (`layer`). Because splitting, merging, filtering, or replacing data can reindex features, store permanent business IDs in feature attributes and re-query them after structural operations.
+- **Positional `FeatureRef`**: A feature reference `{ source, layer, id }` identifies a feature by its zero-based index (`id`) within a native data layer identified by its [UUID](./source-layer.md#native-layer-ids) (`layer`). Because splitting, merging, filtering, or replacing data can reindex features, store permanent business IDs in feature attributes and re-query them after structural operations.
 
 ## Read-only views vs. undoable mutation boundaries
 

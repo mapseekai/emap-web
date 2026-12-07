@@ -23,8 +23,8 @@ Emap 的核心设计是将**底层空间数据（Source & Dataset）**、**视�
 
 - **`Emap`（地图门面实例）**：应用层的主入口，协调数据源注册表、相机视口、图层渲染器、交互 Handler 与历史栈。
 - **`TopologySource`（拓扑数据源）**：以唯一的数据源 ID 注册到地图，内部持有拓扑数据集（Dataset）；一个数据集包含共享弧段集合（`ArcCollection`）以及一个或多个**数据图层（Data Layers）**，每个数据图层保存几何形状与对应的属性表。
-- **`LayerSpecification`（渲染图层声明）**：纯视觉规则配置，通过 `source`（数据源 ID）和可选的 `source-layer`（数据图层名称）指向底层数据，声明如何将其绘制为面填充（`fill`）、线（`line`）或圆点（`circle`）。
-- **`Selection`（选择集）**：通过 `{ source, layer, id }` 构成的要素引用（`FeatureRef`）定位数据图层中的具体要素。
+- **`LayerSpecification`（渲染图层声明）**：纯视觉规则配置，通过 `source`（数据源 ID）和可选的 `source-layer`（数据图层 UUID 或源内唯一名称）指向底层数据，声明如何将其绘制为面填充（`fill`）、线（`line`）或圆点（`circle`）。
+- **`Selection`（选择集）**：通过 `{ source, layer, id }` 构成的要素引用（`FeatureRef`）定位具体要素。原生数据图层的 `layer` 值是[数据图层 UUID](./source-layer.md#native-layer-ids)。
 
 <DocsDiagram name="data-model" language="zh" alt="地图实例分别管理数据源、渲染图层和选择集；数据源持有包含共享弧段与数据图层的数据集，渲染图层和选择集引用数据图层。" />
 

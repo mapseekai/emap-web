@@ -27,7 +27,7 @@ Locate your symptom below and follow the verification steps in order. Keep origi
 <span id="more-data-formats" />
 
 1. **Await parsing and registration**: Ensure both `TopologySource.fromBytes()` (or `fromUrl()`) and `await map.addSource()` (or `confirmSource()`) have resolved before adding layers.
-2. **Verify IDs**: Check that `layer.source` matches the registered source ID and `'source-layer'` matches an existing data-layer name in `source.getLayers()`.
+2. **Verify IDs**: Check that `layer.source` matches the registered source ID and `'source-layer'` matches an existing data-layer UUID or unique name in `source.getLayers()`.
 3. **Check visibility and bounds**: Verify layer visibility (`'visible'`), paint opacity, display filters, and call `map.fitBounds(source.getExtent())` after confirming `bounds.hasBounds()`. See [Sources and layers](../concepts/source-layer.md).
 
 ## Features appear in the wrong place or measurements fail

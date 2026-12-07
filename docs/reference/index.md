@@ -29,7 +29,7 @@ verifiedVersion: unreleased
 
 1. **区分同步返回值、`Promise` 与 `OpResult`**：异步方法（返回 `Promise<OpResult<T>>`）的 Promise 正常 resolve 并不代表业务操作一定成功，调用方仍须检查 `result.ok === true`；同时，许多就地修改图层的操作在成功时 `result.value` 为 `undefined`，请勿假定所有成功操作都会返回新对象。
 2. **显式处理可选字段（Optional）**：事件载荷（如高频 `move` 或 `historychange`）中的部分字段声明为可选，消费侧代码应先判空或调用地图方法读取最新状态。
-3. **要素 ID 与图层 ID 约定**：`FeatureRef.id` 是要素在数据图层内的运行时数组索引（从 `0` 开始）；凡是参数说明标注为“数据图层（Data Layer）”的位置，均应传入数据源内的表/图层名，而非 `addLayer()` 的渲染图层 ID。
+3. **要素 ID 与图层 ID 约定**：`FeatureRef.id` 是要素在数据图层内从 `0` 开始的运行时索引，`FeatureRef.layer` 是[原生数据图层 UUID](../concepts/source-layer.md#native-layer-ids)。`addLayer()` 声明的渲染图层拥有单独的样式 ID。
 4. **坐标单位约定**：除非方法明确说明使用屏幕像素（如 `panBy`、`project` 返回值或事件中的 `point`），否则几何坐标、边界框与相机 `center` 均采用当前地图的项目 CRS 坐标（详见[地图与数据模型](../concepts/overview.md)）。
 
 ## 文档版本与源码依据

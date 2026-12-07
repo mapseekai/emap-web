@@ -27,7 +27,7 @@ Use the reference pages to look up exact event payloads, error codes, browser/de
 
 - **Synchronous values vs. `Promise` vs. `OpResult`**: Many workspace operations (`map.ops.*`, `transaction.commit()`) return `Promise<OpResult<T>>`. A resolved Promise does **not** mean the operation succeeded; always check `if (result.ok)` before reading `result.value`, and remember that in-place mutations often return `undefined` as their success value.
 - **Optional payload fields**: High-frequency or incremental events (such as `move` and `historychange`) use partial payload types where fields may be `undefined`.
-- **Identifiers and coordinate spaces**: `FeatureRef.id` is a zero-based index within a data layer (not a persistent database primary key), and canvas pixel coordinates (`point`) are distinct from project CRS coordinates (`lngLat` / `center`). See [Map and data model](../concepts/overview.md).
+- **Identifiers and coordinate spaces**: `FeatureRef.id` is a zero-based index within a data layer. `FeatureRef.layer` is the [native data-layer UUID](../concepts/source-layer.md#native-layer-ids). Canvas coordinates (`point`) are in pixels, and `lngLat` and `center` use the project CRS. See [Map and data model](../concepts/overview.md).
 
 ## Scope of this reference
 

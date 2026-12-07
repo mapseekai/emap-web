@@ -14,7 +14,7 @@ verifiedVersion: unreleased
 <span id="更多路由控制" />
 <span id="使用自有-worker-池" />
 
-将耗时的数据解析、空间计算与栅格解码卸载到 Web Worker，可以避免大文件操作阻塞浏览器主线程，保持地图拖拽与界面交互流畅。**后台线程将计算移出主线程，但不会消除内存开销**；Mapshaper 空间操作、GPU 几何准备、MSDF 文本图集、GeoTIFF 与 GeoPackage 各自走不同的任务通道，应按需配置并测量。
+将耗时的数据解析、空间计算与栅格解码卸载到 Web Worker，可以避免大文件操作阻塞浏览器主线程，保持地图拖拽与界面交互流畅。**后台线程将计算移出主线程，但不会消除内存开销**；Mapshaper 空间操作、GPU 几何准备、GeoTIFF 与 GeoPackage 各自走不同的任务通道，应按需配置并测量。
 
 ## 1. 开启 Mapshaper 数据操作的后台路由
 
@@ -42,7 +42,7 @@ await routedMap.dispose();
 
 <span id="统一-tasklane-运行时" />
 
-当页面中存在多张地图实例，或者同时启用了多种后台能力（Mapshaper、GPU 几何、MSDF 字体、GeoTIFF、GeoPackage）时，推荐使用 `createEmapWorkerRuntime()` 创建一个统一的共享运行时：
+当页面中存在多张地图实例，或者同时启用了多种后台能力（Mapshaper、GPU 几何、GeoTIFF、GeoPackage）时，推荐使用 `createEmapWorkerRuntime()` 创建一个统一的共享运行时：
 
 ```ts
 import { Emap, createEmapWorkerRuntime } from '@mapseekai/emap';
@@ -51,7 +51,6 @@ const runtime = createEmapWorkerRuntime({
   urls: {
     mapshaper: '/assets/emap/emap-worker.js',
     geometry: '/assets/emap/emap-geometry-worker.js',
-    msdf: '/assets/emap/emap-msdf-worker.js',
     geotiff: '/assets/emap/emap-geotiff-worker.js',
     geopackage: '/assets/emap/emap-geopackage-worker.js',
   },
@@ -72,7 +71,7 @@ await runtime.dispose();
 
 1. **保持版本严格一致**：主线程打包产物、`emap-worker.js`、同目录下的 `mapshaper-vendor.js`（或 `.mjs`）以及 GeoPackage 的 Worker / SQL.js WASM 必须来自同一次 `@mapseekai/emap` 版本构建。
 2. **核对生产环境路径与响应类型**：静态站点的 `baseUrl`、跨域头（CORS）和内容安全策略（CSP）都会影响 Worker 加载。请在本地开发与生产构建预览环境下分别触发一次真实的 Worker 任务，在浏览器网络面板中确认请求返回的是真正的 `application/javascript` 或 `application/wasm` 内容，而不是单页应用（SPA）路由未命中时回退的 `index.html`。
-3. **独立控制的渲染辅助 Worker**：用于 GPU 渲染准备的 `geometryWorkerUrl` 与 `msdfWorkerUrl` 只要配置了有效 URL 即可工作，不受 Mapshaper 的 `useWorker` 开关限制。
+3. **GPU 几何准备**通过 `geometryWorkerUrl` 配置独立于 Mapshaper `useWorker` 的 Worker。文字注记通过浏览器从 HTTP(S) 端点加载字形，配置方法见[在线字形](./styling.md#online-glyphs)。
 
 ### 复制包内静态资源
 
@@ -84,7 +83,6 @@ cp node_modules/@mapseekai/emap/dist/*-worker.js \
   node_modules/@mapseekai/emap/dist/mapshaper-vendor.js \
   node_modules/@mapseekai/emap/dist/mapshaper-vendor.mjs \
   node_modules/@mapseekai/emap/dist/sql-wasm.wasm public/assets/emap/
-cp -R node_modules/@mapseekai/emap/dist/msdf public/assets/emap/
 ```
 
 每次升级 `@mapseekai/emap` 后重新复制，或将等效复制步骤纳入项目构建。若应用部署在子路径下，请相应调整上面的 URL。

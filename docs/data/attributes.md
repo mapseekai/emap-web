@@ -21,10 +21,14 @@ verifiedVersion: unreleased
 <span id="属性写入参数" />
 <span id="属性分级参数" />
 
-传入要素引用 `{ source, layer, id }` 调用 `map.features.get()`，即可读取目标要素的几何与属性：
+将包含[原生数据图层 UUID](../concepts/source-layer.md#native-layer-ids) 的要素引用 `{ source, layer, id }` 传给 `map.features.get()`，即可读取目标要素的几何与属性：
 
 ```ts
-const feature = map.features.get({ source: 'main', layer: 'districts', id: 3 });
+const layerId = map.layers.resolve('main', { name: 'districts' })?.id;
+if (!layerId) throw new Error('未找到 districts 数据图层');
+
+const ref = { source: 'main', layer: layerId, id: 3 };
+const feature = map.features.get(ref);
 console.log(feature?.properties);
 ```
 
@@ -35,11 +39,11 @@ console.log(feature?.properties);
 
 ## 2. 可逆修改要素属性值
 
-要修改某个要素的属性字段并让修改进入撤销历史栈，请调用 `map.attributes.setFeatureProperties(ref, patch)` 并检查返回的 `OpResult`：
+要修改某个要素的属性字段并让修改进入撤销历史栈，请复用上面的 `ref` 调用 `map.attributes.setFeatureProperties(ref, patch)`，并检查返回的 `OpResult`：
 
 ```ts
 const result = map.attributes.setFeatureProperties(
-  { source: 'main', layer: 'districts', id: 3 },
+  ref,
   { name: 'Central district', population: 120000 },
 );
 if (!result.ok) console.error(result.error);

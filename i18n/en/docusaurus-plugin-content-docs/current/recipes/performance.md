@@ -48,7 +48,7 @@ CPU command submission time is not identical to GPU frame completion time. Alway
 - **`canvas2d`**: Useful as a compatibility baseline or for lightweight views on constrained devices.
 - **`webgpu`**: Available for explicit opt-in on supported browsers and secure contexts.
 
-GPU geometry preparation (`geometryWorkerUrl`) and MSDF label atlas generation (`msdfWorkerUrl`) are configured independently of Mapshaper's `useWorker`. Separate cold-start upload costs (triangulation, shader compilation, font atlas generation) from steady-state frame timing.
+GPU geometry preparation (`geometryWorkerUrl`) is independent of Mapshaper's `useWorker`. Measure time to first visible geometry, time to first visible text with a cold [online glyph](../guides/styling.md#online-glyphs) cache, and steady-state frame rates during navigation. Triangulation, the first buffer upload, and shader compilation contribute to cold-start costs. Glyph fetches, decoding, and atlas uploads also affect when text appears.
 
 ## 4. Tune display LOD vs. data simplification
 

@@ -19,10 +19,13 @@ Emap's selection service tracks selected features (`FeatureRef`) for attribute i
 
 <span id="feature-references" />
 
-A `FeatureRef` identifies a feature by `{ source, layer, id }`, where `source` is the map source ID, `layer` is the **data-layer ID** (not a render-layer ID), and `id` is the zero-based feature index in that data layer:
+A `FeatureRef` identifies a feature by `{ source, layer, id }`, where `source` is the map source ID, `layer` is the [native data-layer UUID](../concepts/source-layer.md#native-layer-ids), and `id` is the zero-based feature index in that data layer:
 
 ```ts
-const refs = [{ source: 'parcels', layer: 'lots', id: 42 }];
+const lotLayerId = map.layers.resolve('parcels', { name: 'lots' })?.id;
+if (!lotLayerId) throw new Error('Data layer lots was not found');
+
+const refs = [{ source: 'parcels', layer: lotLayerId, id: 42 }];
 map.select(refs, { mode: 'add' });
 const selected = map.getSelection();
 map.deselect(refs);
@@ -37,17 +40,17 @@ Because `id` is a positional index within the dataset, deleting, merging, or rep
 <span id="click-selection" />
 <span id="listen-for-selection-changes" />
 
-Configure and enable `map.clickSelect` to let users select features directly on the canvas:
+Use the `lotLayerId` from the previous example to configure and enable `map.clickSelect`:
 
 ```ts
 map.clickSelect.setOptions({
-  layers: ['lots'],
+  layers: [lotLayerId],
   modifiers: { replace: 'none', add: 'shift', toggle: 'shift+alt' },
 });
 map.clickSelect.enable();
 ```
 
-With the settings above, a plain click replaces the selection, `Shift + Click` adds to it, and `Shift + Alt + Click` toggles the clicked feature. If multiple sources contain data layers with the same name, check `ref.source` in your event listener to disambiguate them.
+With the settings above, a plain click replaces the selection, `Shift + Click` adds to it, and `Shift + Alt + Click` toggles the clicked feature. When sources have same-name layers with distinct UUIDs, use the target UUID in `layers` to scope selection. If two sources share a layer UUID, the filter matches both sources.
 
 ## Enable box and lasso selection
 
@@ -58,7 +61,7 @@ With the settings above, a plain click replaces the selection, `Shift + Click` a
 
 ```ts
 map.boxSelect.disable();
-map.lassoSelect.setOptions({ layers: ['lots'], includeIntersecting: true });
+map.lassoSelect.setOptions({ layers: [lotLayerId], includeIntersecting: true });
 map.lassoSelect.enable();
 ```
 

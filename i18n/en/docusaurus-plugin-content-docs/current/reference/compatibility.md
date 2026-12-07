@@ -65,7 +65,6 @@ Installing `maplibre-gl` satisfies TypeScript types, but rendering an online bas
 | Feature | Static assets to deploy and verify |
 | --- | --- |
 | Mapshaper background operations (`useWorker`) | `emap-worker.js` and `mapshaper-vendor.js` (in the same directory) |
-| GPU text labels (`msdfWorkerUrl`) | `emap-msdf-worker.js` and the `msdf/` font assets directory |
 | GPU geometry preparation (`geometryWorkerUrl`) | `emap-geometry-worker.js` |
 | Local GeoTIFF rasters (`/geotiff`) | `emap-geotiff-worker.js` |
 | GeoPackage import (`/geopackage`) | `emap-geopackage-worker.js`, vendor script, and `sql-wasm.wasm` |
@@ -73,6 +72,13 @@ Installing `maplibre-gl` satisfies TypeScript types, but rendering an online bas
 | DuckDB (`/duckdb`) | DuckDB Worker, `.wasm` bundle, and lazy-loaded spatial extension |
 
 All Worker scripts, vendor bundles, and WASM binaries must match the exact version of `@mapseekai/emap`. In production deployments, verify base path prefixes, `application/javascript` and `application/wasm` MIME types, CORS headers, and Content Security Policy (`worker-src`, `script-src`, `connect-src`). Always inspect actual response bodies in your network tab: SPA rewrite rules can return an HTML fallback page with HTTP status `200`, causing Worker or WASM initialization to fail.
+
+## Upgrade from 0.15 to 0.16 {#upgrade-to-0-16}
+
+- **Labels and measurement readouts.** Remove 0.15's `msdfWorkerUrl` and the shared Worker runtime option `urls.msdf`. Stop copying `msdf/`. If you tried prebuilt glyph shards, remove `msdfGlyphPackUrl` and the `emap-glyph-pack` build step as well. In 0.16, configure [`glyphs` and font stacks](../guides/styling.md#online-glyphs) backed by MapLibre PBF glyphs over HTTP(S).
+- **Native data layers.** Picking, queries, and selection now return the [data-layer UUID](../concepts/source-layer.md#native-layer-ids) in `FeatureRef.layer`. Compare against the source layer's `id` and use its `name` for display.
+- **Transactions.** Call [`map.beginTransaction()`](../guides/editing.md) to create a transaction. Use `import type { Transaction } from '@mapseekai/emap'` for type annotations.
+- **Custom events.** When supplying explicit type arguments to `on`, `once`, or `off`, pass the [event name and payload type](../guides/events.md#custom-events), as in `map.on<'app:refresh', RefreshPayload>(...)`. Built-in events infer their types from the event name.
 
 ## Deployment verification checklist
 
