@@ -50,7 +50,7 @@ map.clickSelect.setOptions({
 map.clickSelect.enable();
 ```
 
-With the settings above, a plain click replaces the selection, `Shift + Click` adds to it, and `Shift + Alt + Click` toggles the clicked feature. If multiple sources have layers with the same name, use the target layer's UUID in `layers` to scope selection.
+With the settings above, a plain click replaces the selection, `Shift + Click` adds to it, and `Shift + Alt + Click` toggles the clicked feature. When sources have same-name layers with distinct UUIDs, use the target UUID in `layers` to scope selection. If two sources share a layer UUID, the filter matches both sources.
 
 ## Enable box and lasso selection
 
